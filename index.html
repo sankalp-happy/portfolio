@@ -886,8 +886,8 @@ td:last-child,th:last-child{padding-right:0}
           <p class="sys-sub">An LLM gateway that keeps three providers behind one endpoint, and recognises a question it has already answered.</p>
         </header>
 
-        <p>One endpoint in front of Groq, Google and Anthropic. A semantic cache answers repeat questions instead of the provider, and keys rotate the moment one hits a rate limit. The application layer never learns that a provider degraded.</p>
-        <p>The cache compares prompts by cosine similarity rather than by hash, which is the only reason it catches a question asked in different words. Swapping a provider takes a config edit.</p>
+        <p>One OpenAI-compatible endpoint in front of Groq, Google or Anthropic, whichever the config names. A semantic cache answers repeat questions instead of the provider, and when a key hits a rate limit the request moves to the next key for that provider, tracked from the quota each response reports. A rate-limited key costs the caller nothing until every key for that provider is spent.</p>
+        <p>The cache compares prompts by cosine similarity rather than by hash, which is the only reason it catches a question asked in different words. Swapping a provider takes a config edit. Failing over to a second provider when the first runs dry is not built yet.</p>
 
         <figure class="plate-fig" id="fig-1">
           <div class="plate">
@@ -900,7 +900,7 @@ td:last-child,th:last-child{padding-right:0}
               <desc id="f1d">Three requests plotted on a similarity axis. The first has no cached neighbour and calls the provider, taking 424 milliseconds. The second is identical to it and returns from cache at similarity 1.0000. The third is a rephrasing and returns from cache at 0.9144, just past the 0.90 threshold.</desc>
               <rect x="300" y="46" width="130" height="176" class="f-band"/>
               <text class="m-sm" x="310" y="62">PROVIDER CALL</text>
-              <text class="m-sm" x="440" y="62">SERVED FROM REDIS &middot; NO TOKENS SPENT</text>
+              <text class="m-sm" x="440" y="62">SERVED FROM REDIS &middot; NO LLM CALL</text>
               <line class="red-dash" x1="430" y1="40" x2="430" y2="228"/>
               <text class="m-red" x="430" y="32" text-anchor="middle">threshold 0.90</text>
 
@@ -925,7 +925,7 @@ td:last-child,th:last-child{padding-right:0}
               <circle cx="467" cy="201" r="4.5" class="f-accent"/>
               <text class="m-red" x="482" y="198">0.9144, clears by 0.0144</text>
               <text class="m-b" x="706" y="198">HIT</text>
-              <text class="m-sm" x="706" y="212">0 provider calls</text>
+              <text class="m-sm" x="706" y="212">0 LLM calls</text>
 
               <line class="stroke" x1="300" y1="248" x2="690" y2="248"/>
               <line class="hair" x1="300" y1="248" x2="300" y2="254"/><text class="m-sm" x="300" y="268" text-anchor="middle">0.85</text>
@@ -936,7 +936,7 @@ td:last-child,th:last-child{padding-right:0}
             </svg>
           </div>
           <div class="scroll-hint">Scroll the figure sideways &rarr;</div>
-          <figcaption><b>Fig. 1</b> Cosine similarity to the nearest cached prompt, against the 0.90 threshold. A rephrasing of a question already asked clears the bar by 0.0144 and never reaches a provider. Latency shown is the first call's round trip to Groq; the two cache hits make no provider call at all. Numbers read off the deployed gateway.</figcaption>
+          <figcaption><b>Fig. 1</b> Cosine similarity to the nearest cached prompt, against the 0.90 threshold. A rephrasing of a question already asked clears the bar by 0.0144 and never reaches the LLM. Latency shown is the first call's round trip to Groq; the two cache hits make only the embedding call, no LLM call. Numbers read off the deployed gateway.</figcaption>
         </figure>
 
       </article>
@@ -1023,9 +1023,9 @@ td:last-child,th:last-child{padding-right:0}
           </thead>
           <tbody>
             <tr>
-              <td class="k"><a href="https://github.com/IAteNoodles/MedAssist" target="_blank" rel="noopener noreferrer">MediAssist AI<span class="vh"> repository, opens in a new tab</span></a></td>
-              <td>RAG-based agentic clinical decision support. Appointments over chat and voice, and the doctor gets a dashboard to work from.</td>
-              <td>LangChain &middot; vector DB &middot; XGBoost</td>
+              <td class="k"><a href="https://github.com/sankalp-happy/Srujana_hackathon2026_KabTak" target="_blank" rel="noopener noreferrer">Kab Tak?<span class="vh"> repository, opens in a new tab</span></a></td>
+              <td>Cash-flow forecasting for small businesses. Plays out the bank balance 1,000 times from how late each buyer really pays, and tells the owner on WhatsApp how late a buyer can pay before cash runs short. The language model only reads the question; the simulator makes every number.</td>
+              <td>NumPy &middot; Kaplan-Meier &middot; FastAPI &middot; WhatsApp</td>
               <td>hackathon runner-up</td>
             </tr>
             <tr>
