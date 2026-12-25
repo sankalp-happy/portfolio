@@ -1,8 +1,8 @@
 # Portfolio
 
 Single-page portfolio for Sankalp Shankar (ML engineer). The live site is `index.html`,
-one self-hosted font (`fonts/`), `portrait.png` (data for the closing drawing, not a photo
-to show) and `share.png`, the link-preview image. No build step, no dependencies, no
+one self-hosted font (`fonts/`), `portrait.webp` (the closing photo, a greyscale
+cut-out) and `share.png`, the link-preview image. No build step, no dependencies, no
 third-party requests. Netlify publishes the repo root as-is (`netlify.toml`).
 
 ```bash
@@ -15,13 +15,18 @@ One continuous scroll: opening, Experience, Work (`#projects`), Record (`#ledger
 Contact. The old ids are kept so existing deep links work. The opening graph is about him,
 not about a project; that was the client's explicit correction, so keep it that way.
 
-- `Fig. 1` one line per public commit, with the two jobs as heavy bars. `Fig. 2` Kapture's
+- `Fig. 1` a stream of public commits, one band per kind of work, with the two jobs as bars.
+  A line is not a commit; the width of a band is how much was going on. `Fig. 2` Kapture's
   prompts. Both are drawn by the same lines on one canvas (`#sky`).
 - `Fig. 3` the railway's address and ETag. `Fig. 4` a cut-down Kab Tak? engine (`makeSim`)
   that really runs. `Fig. 5` SwitchBoard's threshold. `Fig. 6` PharmaGuard's one-way line.
   `Fig. 7` calls that static analysis misses.
-- The closing portrait is drawn from `portrait.png`, where red is lightness and green is the
-  cut-out.
+- The closing portrait is an `<img>` that scroll opens through slats (`--w`, a CSS mask).
+- `Fig. 4` draws in WebGL, because 1,000 lines took a 2D canvas about 17 ms a frame at
+  2880x1340 on an M5, and about 270 ms when Chrome drew it in software. WebGL takes about 9.
+  `draw2d()` is the fallback. Lines on `#sky` stay one device pixel wide while they curve, which
+  is much cheaper in software. To measure, force a read-back, and pass `willReadFrequently:
+  false`, or Chrome moves the canvas to software after a few reads and you time that instead.
 
 Scroll is the clock. Every figure is a `scene(where, paint, rest)`: progress from 0 to 1,
 drawn from that number alone, so it runs backwards and can stop anywhere. `rest` is what

@@ -1207,3 +1207,21 @@ no jobs on the graph. What shipped:
   because the text loses its contrast half way.
 - **The page ends on his face**, drawn in lines, beside his address.
 - **Quiet on purpose:** Smaller and unfinished, Record and Limits have no motion.
+
+## Revision 20: a stream, a photograph, and the graphics card
+
+The client found revision 19's opening graph and line portrait ugly, liked the animations, and
+felt Kab Tak? lag. The subject of the graph and the scroll scenes stay.
+
+- **Fig. 1 is a streamgraph.** Revision 19's lines crossed, which made a tangle and a grey moire.
+  These cannot cross. Five bands, smoothed over about a month, drawn as fine lines that crowd
+  or spread with the work. Ridgelines, a cumulative horn and a dot swarm were drawn from the
+  same data and lost. Band width is compressed (power .75) so quiet years stay visible, which
+  is why the caption says wider and gives no scale.
+- **It still becomes Kapture's prompts**, and hovering a band names the project.
+- **The portrait is the real photo**, greyscale, cut out of its garden. Scroll opens it from
+  hairline slats to the whole picture. In dark mode it stands on a lighter ground, because dark
+  hair disappears into the page.
+- **Fig. 4 moved to WebGL.** One frame went from about 17 ms to about 9 ms on an M5 at
+  2880x1340. When Chrome draws the old canvas in software it takes about 270 ms. A 2D fallback
+  remains.
