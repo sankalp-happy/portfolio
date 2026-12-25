@@ -1,26 +1,35 @@
 # Portfolio
 
-Single-page portfolio for Sankalp Shankar (ML engineer). The live site is `index.html`
-plus one self-hosted font (`fonts/`) and `share.png`, the link-preview image. No build
-step, no dependencies, no third-party requests. Netlify publishes the repo root as-is
-(`netlify.toml`).
+Single-page portfolio for Sankalp Shankar (ML engineer). The live site is `index.html`,
+one self-hosted font (`fonts/`), `portrait.png` (data for the closing drawing, not a photo
+to show) and `share.png`, the link-preview image. No build step, no dependencies, no
+third-party requests. Netlify publishes the repo root as-is (`netlify.toml`).
 
 ```bash
 python3 -m http.server 4173     # then http://localhost:4173
-node studio/check.mjs           # Fig. 1 engine and the copy rules below
+node studio/check.mjs           # Fig. 4 engine, Fig. 1 data and the copy rules below
+node studio/commits.mjs         # prints a fresh DATA line for Fig. 1 (needs gh)
 ```
 
-One continuous scroll: opening, Work (`#projects`), Experience, Record (`#ledger`),
-Limits, Contact. The old ids are kept so existing deep links work. Each main project has
-one figure the reader can operate, and it shows that project's own mechanism:
+One continuous scroll: opening, Experience, Work (`#projects`), Record (`#ledger`), Limits,
+Contact. The old ids are kept so existing deep links work. The opening graph is about him,
+not about a project; that was the client's explicit correction, so keep it that way.
 
-- `Fig. 1`, in the opening, is a cut-down Kab Tak? engine (`makeSim`) that really runs.
-- `Fig. 2` SwitchBoard's cache threshold. `Fig. 3` PharmaGuard's one-way line.
-  `Fig. 4` calls that static analysis misses.
+- `Fig. 1` one line per public commit, with the two jobs as heavy bars. `Fig. 2` Kapture's
+  prompts. Both are drawn by the same lines on one canvas (`#sky`).
+- `Fig. 3` the railway's address and ETag. `Fig. 4` a cut-down Kab Tak? engine (`makeSim`)
+  that really runs. `Fig. 5` SwitchBoard's threshold. `Fig. 6` PharmaGuard's one-way line.
+  `Fig. 7` calls that static analysis misses.
+- The closing portrait is drawn from `portrait.png`, where red is lightness and green is the
+  cut-out.
 
-Limits cites `Fig. 3`, so renumbering means updating that too. Experience has no figure,
-because both engagements were client or employer systems with no artefact to show. Red
-means the thing that goes wrong or gets missed; do not use it as decoration.
+Scroll is the clock. Every figure is a `scene(where, paint, rest)`: progress from 0 to 1,
+drawn from that number alone, so it runs backwards and can stop anywhere. `rest` is what
+reduced motion shows. Never put text on top of the lines, and never hijack the scroll. Once
+a reader touches a control, scrolling must leave it alone.
+
+Limits cites `Fig. 6`, so renumbering means updating that too. Red means the thing that goes
+wrong or gets missed; do not use it as decoration.
 
 - `PRODUCT.md` holds product truth: users, positioning, and the facts no work may
   invent. Read it before changing copy.
@@ -44,8 +53,8 @@ Two hard rules that are easy to break by accident:
   `perl -CSD -ne 'print "$.: $_" if /[\x{2013}\x{2014}]|&[mn]dash;/' index.html`
   Hits inside CSS or JS comments are fine; anything the reader can see is not.
 - Every number on the page must trace to the resume or to `PRODUCT.md`. Nothing rounded up,
-  nothing added. Numbers Fig. 1 computes live are exempt, and its caption must keep saying
-  the shop is invented.
+  nothing added. Numbers Fig. 4 computes live are exempt, and its caption must keep saying
+  the shop is invented. Do not print commit counts.
 
 ## Skill routing
 

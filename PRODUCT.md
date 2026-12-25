@@ -91,6 +91,9 @@ Real, verified from the incumbent site and resume:
   Expected graduation July 2027.
 - Certifications: NPTEL Deep Learning (IIT Ropar), 84% over 12 weeks; Meta Front-End
   Developer Professional Certificate, 9 courses with capstone.
+- Public commits: GitHub account `sankalp-happy`, July 2023 to 25 December 2026, merges
+  and same-second duplicates left out. `studio/commits.mjs` fetches them and assigns each
+  repository a field by hand. They draw Fig. 1. Counts are not printed on the page.
 
 Absent and not to be invented: revenue, user counts, press, funding, team size, any
 metric for a system other than the two throughput figures and the SwitchBoard cache

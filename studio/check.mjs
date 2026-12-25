@@ -1,4 +1,4 @@
-// node studio/check.mjs : the Fig. 1 engine and the copy rules in CLAUDE.md.
+// node studio/check.mjs : the Fig. 4 engine, the Fig. 1 data and the copy rules in CLAUDE.md.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
@@ -14,6 +14,11 @@ assert.equal(at(20), counts[20], 'not reproducible')
 // Shared random numbers: a later payment can only lower a path, never raise it.
 const before = sim.run(10).bal.slice(), after = sim.run(20).bal
 assert(before.every((v, i) => after[i] <= v + 1e-3), 'paths moved for a reason other than lateness')
+
+// Fig. 1's commits: in date order, inside the graph, each in a known repo and field.
+const DATA = new Function(html.match(/var DATA = .*/)[0] + ';return DATA')()
+const last = (Date.parse(DATA.to) - Date.parse('2023-07-01')) / 864e5
+DATA.commits.reduce((a, [d, r]) => (assert(d >= a && d <= last && DATA.repos[r]?.[1] in [0, 1, 2, 3, 4], `bad commit ${d},${r}`), d), 0)
 
 // Reader-visible text only.
 const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '')

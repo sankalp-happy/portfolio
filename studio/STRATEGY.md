@@ -1185,3 +1185,25 @@ Sections 3 and 5 above and revisions 5 to 17 describe the previous page.
 - **One typeface**, Instrument Sans, self-hosted. Mono is only for code.
 - **Not on the page:** the vLLM throughput numbers, per revision 4, and the call-graph
   paper's figures, which are not on the resume.
+
+## Revision 19: the graph is about him, and scroll is the clock
+
+The client liked revision 18's graph and rejected its subject: "the graph shouldnt be about
+one of my projects , it should be about me." He also found the page static.
+
+The plan was written, then handed to an agent with no history to attack. It changed the
+result. The first plan had lines peeling off a trunk, eight scenes made of the same lines, and
+no jobs on the graph. What shipped:
+
+- **Fig. 1 is his public commits**, each entering on its day and staying, sorted into five
+  fields. Web and coursework are paler, because they are the past. His two jobs are bars
+  above, since that code is private and the graph would otherwise hide what he is hired for.
+  The right fifth is after today, so the fields have clear room for their names.
+- **The same lines become Kapture's prompts.** That is the only carry-over. Reusing them for
+  every project was cut as a gimmick, and because the existing figures explain more.
+- **Scroll drives every figure.** This replaces "each plays once" in revision 18. Four scenes
+  hold the screen: Kapture, Kab Tak?, PharmaGuard and the opening. The rest move as they pass.
+- **PharmaGuard slides over SwitchBoard like a sheet.** A gradual page darkening was cut,
+  because the text loses its contrast half way.
+- **The page ends on his face**, drawn in lines, beside his address.
+- **Quiet on purpose:** Smaller and unfinished, Record and Limits have no motion.
