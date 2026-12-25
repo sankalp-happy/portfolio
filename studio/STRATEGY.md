@@ -1225,3 +1225,19 @@ felt Kab Tak? lag. The subject of the graph and the scroll scenes stay.
 - **Fig. 4 moved to WebGL.** One frame went from about 17 ms to about 9 ms on an M5 at
   2880x1340. When Chrome draws the old canvas in software it takes about 270 ms. A 2D fallback
   remains.
+
+## Revision 21: a break before Projects, and the photo left alone
+
+The client approved the hero ("stunning, dont change that"), still found the portrait ugly,
+and saw no divider between the jobs and the projects.
+
+- **Projects has its own opening.** Hairlines thicken as the reader scrolls until they close
+  into a band of the opposite ground, holding the word Projects and links to the four main
+  ones. The band is dark on the light page and light on the dark page. The nav says Projects
+  too, since Work read as a second word for Experience.
+- **The portrait is the photo as taken**, in colour, garden included, shown at up to 372px wide
+  from a 520px crop. The cut-out had been enlarged past its real size, which made it soft. It is
+  the one colour photograph on the page.
+- **Open:** the Kapture section shows one short task from a seven month job. It is to be
+  rewritten around one AI phone call from start to finish, once the client confirms what is
+  live, what was theirs, and what may be public.

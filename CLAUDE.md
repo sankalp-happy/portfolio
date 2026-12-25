@@ -1,8 +1,8 @@
 # Portfolio
 
 Single-page portfolio for Sankalp Shankar (ML engineer). The live site is `index.html`,
-one self-hosted font (`fonts/`), `portrait.webp` (the closing photo, a greyscale
-cut-out) and `share.png`, the link-preview image. No build step, no dependencies, no
+one self-hosted font (`fonts/`), `portrait.webp` (the closing photo, in colour
+and uncut) and `share.png`, the link-preview image. No build step, no dependencies, no
 third-party requests. Netlify publishes the repo root as-is (`netlify.toml`).
 
 ```bash
@@ -11,7 +11,7 @@ node studio/check.mjs           # Fig. 4 engine, Fig. 1 data and the copy rules 
 node studio/commits.mjs         # prints a fresh DATA line for Fig. 1 (needs gh)
 ```
 
-One continuous scroll: opening, Experience, Work (`#projects`), Record (`#ledger`), Limits,
+One continuous scroll: opening, Experience, Projects (`#projects`), Record (`#ledger`), Limits,
 Contact. The old ids are kept so existing deep links work. The opening graph is about him,
 not about a project; that was the client's explicit correction, so keep it that way.
 
@@ -21,7 +21,10 @@ not about a project; that was the client's explicit correction, so keep it that 
 - `Fig. 3` the railway's address and ETag. `Fig. 4` a cut-down Kab Tak? engine (`makeSim`)
   that really runs. `Fig. 5` SwitchBoard's threshold. `Fig. 6` PharmaGuard's one-way line.
   `Fig. 7` calls that static analysis misses.
-- The closing portrait is an `<img>` that scroll opens through slats (`--w`, a CSS mask).
+- Projects opens with a full-width band in the opposite ground (`.slats`, `.chap`), which scroll
+  closes up from hairlines. It is the break between the jobs and the projects.
+- The closing portrait is the plain colour photo, uncovered by scroll (`--w`). The client
+  rejected a line drawing and a grey cut-out of it. Do not process it again.
 - `Fig. 4` draws in WebGL, because 1,000 lines took a 2D canvas about 17 ms a frame at
   2880x1340 on an M5, and about 270 ms when Chrome drew it in software. WebGL takes about 9.
   `draw2d()` is the fallback. Lines on `#sky` stay one device pixel wide while they curve, which
