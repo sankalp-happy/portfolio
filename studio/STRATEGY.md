@@ -1164,3 +1164,24 @@ The nav panel loses the toggle, and the resume box becomes the full-width block 
 section list ends on. That is the better hierarchy anyway: the panel's job is to get you
 to a section or out with the PDF, and a preference control was sharing a row with the one
 thing on the page a reader comes here to take.
+
+## Revision 18: figures the reader can operate
+
+A full redesign, on the client's brief ("classy, not flashy, no AI slop"). It replaces the
+rail, the panels, the homepage index, the paper and slate grounds, and the three typefaces.
+Sections 3 and 5 above and revisions 5 to 17 describe the previous page.
+
+- **The proof comes first.** The first screen used to hold an index. It now holds a working
+  Monte Carlo: 1,000 cash paths over 90 days, per-buyer Kaplan-Meier curves, a shared
+  buyer shock, and the real engine's bisection for "how late is too late". Scenarios share
+  random numbers, so the lines bend rather than jump. That is the reason it animates well.
+- **Every animation shows a mechanism.** The fan unrolls, then the customer pays late. Three
+  prompts travel to their similarity. A token crosses the red line and none returns. Missing
+  calls draw in. Each plays once and is then the reader's to operate. No scroll reveals.
+- **The headline cycler stays**, as the client asked, but rolls through three words and stops.
+- **Monochrome on cool stone**, light `#E9EBE7` and dark `#101311`. Cream, serif body and
+  uppercase mono labels are gone, having become the default look of generated portfolios.
+  Red marks failure only. PharmaGuard sits on the opposite ground.
+- **One typeface**, Instrument Sans, self-hosted. Mono is only for code.
+- **Not on the page:** the vLLM throughput numbers, per revision 4, and the call-graph
+  paper's figures, which are not on the resume.

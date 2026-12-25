@@ -1,21 +1,26 @@
 # Portfolio
 
-Single-page portfolio for Sankalp Shankar (ML engineer). The live site is one
-self-contained file: `index.html`. No build step, no dependencies. Fonts come from
-Google Fonts; figures are inline SVG driven by CSS tokens so they re-theme with the
-page. Netlify publishes the repo root as-is (`netlify.toml`).
+Single-page portfolio for Sankalp Shankar (ML engineer). The live site is `index.html`
+plus one self-hosted font (`fonts/`) and `share.png`, the link-preview image. No build
+step, no dependencies, no third-party requests. Netlify publishes the repo root as-is
+(`netlify.toml`).
 
 ```bash
-open index.html
+python3 -m http.server 4173     # then http://localhost:4173
+node studio/check.mjs           # Fig. 1 engine and the copy rules below
 ```
 
-Sections are About, Experience, Projects, Ledger, Limits, Contact. At 1100px and up the rail
-is a tab list and one section shows at a time (`[data-panels="on"]`, set by JS only, so
-no-JS keeps the full scrolling document); below that it is one continuous scroll with
-the rail as a scroll index. There is no section numbering. `Fig. N` labels stay and are
-referenced by captions and by Limits, so renumbering one means updating those too. Only
-Projects carries figures. Experience does not, because both engagements were client or
-employer systems with no artefact to show.
+One continuous scroll: opening, Work (`#projects`), Experience, Record (`#ledger`),
+Limits, Contact. The old ids are kept so existing deep links work. Each main project has
+one figure the reader can operate, and it shows that project's own mechanism:
+
+- `Fig. 1`, in the opening, is a cut-down Kab Tak? engine (`makeSim`) that really runs.
+- `Fig. 2` SwitchBoard's cache threshold. `Fig. 3` PharmaGuard's one-way line.
+  `Fig. 4` calls that static analysis misses.
+
+Limits cites `Fig. 3`, so renumbering means updating that too. Experience has no figure,
+because both engagements were client or employer systems with no artefact to show. Red
+means the thing that goes wrong or gets missed; do not use it as decoration.
 
 - `PRODUCT.md` holds product truth: users, positioning, and the facts no work may
   invent. Read it before changing copy.
@@ -38,7 +43,9 @@ Two hard rules that are easy to break by accident:
   character misses `&mdash;` and `&ndash;`, so check with:
   `perl -CSD -ne 'print "$.: $_" if /[\x{2013}\x{2014}]|&[mn]dash;/' index.html`
   Hits inside CSS or JS comments are fine; anything the reader can see is not.
-- Every number on the page must trace to the resume. Nothing rounded up, nothing added.
+- Every number on the page must trace to the resume or to `PRODUCT.md`. Nothing rounded up,
+  nothing added. Numbers Fig. 1 computes live are exempt, and its caption must keep saying
+  the shop is invented.
 
 ## Skill routing
 
