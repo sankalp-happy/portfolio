@@ -16,8 +16,9 @@ Contact. The old ids are kept so existing deep links work. The opening graph is 
 not about a project; that was the client's explicit correction, so keep it that way.
 
 - `Fig. 1` a stream of public commits, one band per kind of work, with the two jobs as bars.
-  A line is not a commit; the width of a band is how much was going on. `Fig. 2` Kapture's
-  prompts. Both are drawn by the same lines on one canvas (`#sky`).
+  A line is not a commit; the width of a band is how much was going on. `Fig. 2` is
+  Kapture's calls, passing through the five parts of the job (`stages`). Both are drawn by the
+  same lines on one canvas (`#sky`). No client names, volumes or internal names there.
 - `Fig. 3` the railway's address and ETag. `Fig. 4` a cut-down Kab Tak? engine (`makeSim`)
   that really runs. `Fig. 5` SwitchBoard's threshold. `Fig. 6` PharmaGuard's one-way line.
   `Fig. 7` calls that static analysis misses.

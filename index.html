@@ -121,7 +121,6 @@ section[id],article[id],#switchboard{scroll-margin-top:calc(24px - var(--gap))}
 .sky .axis{right:auto;background:none;padding:0;font-weight:400;font-size:.875rem;color:var(--ink-3);transform:translateX(-50%)}
 .sky .tip{right:auto;left:0;top:0;padding:4px 8px;opacity:0;pointer-events:none;transition:opacity .15s}
 .sky .tip.on{opacity:1}
-.sky .state{right:auto;background:none;padding:0;font-size:1.0625rem;opacity:0;white-space:normal}
 :root{--edge:max(var(--pad),calc((100vw - 1560px)/2 + var(--pad)))}
 .open{position:relative;margin-top:calc(-1*var(--sky));height:calc(100svh - var(--bar));min-height:560px;pointer-events:none}
 .open a{pointer-events:auto}
@@ -139,9 +138,13 @@ h1 .l{display:block}
 .kap .pin{padding-top:9svh;padding-bottom:6svh;display:grid;gap:1.05em;width:min(41.5%,34rem);position:relative;}
 /* Its ground fades out at the top and right, so it passes over the lines without an edge. */
 .kap .pin::before{content:"";position:absolute;z-index:-1;inset:-40px -96px 0 -50vw;background:var(--ground);--a:linear-gradient(transparent,#000 120px);--b:linear-gradient(270deg,transparent,#000 72px);-webkit-mask:var(--a),var(--b);-webkit-mask-composite:source-in;mask:var(--a),var(--b);mask-composite:intersect}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:.8em;font-size:.96875rem;line-height:1.48}
+.path li{display:grid;grid-template-columns:5.4rem 1fr;column-gap:12px}
+.path h4{margin:0;font:500 1em/1.48 var(--sans);letter-spacing:0;color:var(--ink-3)}
+.path .on h4{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .kap a{pointer-events:auto}
 .move .kap{min-height:235svh}
-.move .kap .pin{position:sticky;top:var(--bar)}
+.move .kap .pin{position:sticky;top:var(--stick,var(--bar))}
 html:not(.js) .sky{display:none}
 html:not(.js) .open{margin-top:0;height:auto;min-height:0;padding-bottom:0}
 html:not(.js) .open figure{display:none}
@@ -153,7 +156,6 @@ html:not(.js) .open figure{display:none}
   .intro{font-size:1.0625rem;max-width:none}
   .sky{z-index:1;pointer-events:none}
   .sky .tag{font-size:.8125rem}
-  .sky .state{font-size:.9375rem}
   .kap .pin{width:auto;padding-top:calc(50svh + 8px);}
   .kap .pin::before{display:none}
   .move .kap{min-height:0;padding-bottom:14svh}
@@ -304,7 +306,6 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .move .run6 .fig{position:sticky;top:calc(var(--bar) + 9svh);margin-top:clamp(40px,5vw,72px)}
 /* Too short to hold a figure and its controls: let them scroll past instead. */
 @media (max-height:619px){.move .run4{height:auto}.move .run4 .fan{position:static;height:560px}}
-@media (min-width:860px) and (max-height:619px){.move .kap .pin{position:relative;top:0}}
 @media (max-width:859px),(max-height:719px){.move .run6{height:auto}.move .run6 .fig{position:static}}
 
 /* ---------- Fig. 6, the one-way line ----------
@@ -475,10 +476,15 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
   <div class="wrap"><div class="pin">
     <h3 class="big">Kapture CX</h3>
     <p class="when">Machine learning intern<br>Bengaluru, June 2026 to present</p>
-    <p class="lede">LLM serving on vLLM, for a 31B model on H200s.</p>
-    <p>vLLM reuses a cached prefix only when the shared front of a prompt is byte-identical, so I restructured the prompts until it was and retuned the serving flags around that. The weights and the hardware stayed where they were, and the same box now holds more requests.</p>
-    <p>I also benchmarked GPTQ and AWQ quantization against the unquantized model, and argued for vLLM-router over nginx round-robin. Round-robin hands a request to whichever replica is next, which throws away the prefix the tuning just bought.</p>
-    <p class="cap">Fig. 2. Example prompts, written for this page.<span class="vh"> In the drawing, twelve prompts each end with the same sentence, which has to be read again every time. Then that sentence moves to the front, and all twelve share one reading of it.</span></p>
+    <p class="lede">AI agents that phone customers. I work on several parts of the path a call takes.</p>
+    <ol class="path" id="path">
+      <li><h4>Dial</h4><p>Built an API that changes the dialler’s retry rules while it runs. Without it, a new limit means editing a file and making a new build.</p></li>
+      <li><h4>Talk</h4><p>Revised the agent’s prompts in Hindi and English, including how it repeats back what a customer agreed to.</p></li>
+      <li><h4>Answer</h4><p>Tuned vLLM for a 31B model on H200s and reordered its prompts, so the start they share is read once. The same box now holds more requests. Also benchmarked GPTQ and AWQ quantization, and argued for cache-aware routing.</p></li>
+      <li><h4>Outcome</h4><p>Reviewed the code that turns a transcript into a result, and reported on how calls ended.</p></li>
+      <li><h4>Mood</h4><p>Taking over the service that scores customer sentiment, to move it from an outside model to a small one trained in house. In progress.</p></li>
+    </ol>
+    <p class="cap">Fig. 2. Each line stands for a call, drawn for this page. The red ones end unhappy.<span class="vh"> The calls run left to right through five stages. Some are dialled again. They swell and shrink like speech, close into one stem where the prompts share a start, split into three outcomes, and end in a score.</span></p>
   </div></div>
 </section>
 </div>
@@ -698,7 +704,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="txt">
       <p>Most of what is on this page is hackathon or coursework scale. The two jobs are not, and neither is SwitchBoard, which has served real traffic.</p>
       <p><strong>PharmaGuard has not been through clinical validation. Do not read it as if it had.</strong> It shows that the split in <a href="#fig-6">Fig. 6</a> can be built. It is not evidence that the recommendations are safe to act on.</p>
-      <p>The Kapture work is an internship, and I tuned that serving stack rather than building it. The railway crawler ran weekly on one small server, and I have described it from memory of a system I no longer have access to.</p>
+      <p>The Kapture work is an internship. I work on parts of a system that others built, and the sentiment model is not finished. The railway crawler ran weekly on one small server, and I have described it from memory of a system I no longer have access to.</p>
       <p>I have not trained anything at scale. The call-graph paper is written and its data is public, but it has not been published. Most of my shipped work sits in the layer around a model, which is routing, retrieval, ingest and evaluation.</p>
     </div>
   </div>
@@ -837,12 +843,10 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
 
   /* ---------- Fig. 1 and Fig. 2, one set of lines ---------- */
   var sky = $('sky'), lines = $('lines'), open = $('top'), kap = $('experience');
-  var W = 0, H = 0, px1 = 1, c1, strands = [], bands = [], jobs = [], tags = [], state, tip, L = 0, base = 0, xOf, sweep = still ? 1 : 0;
+  var W = 0, H = 0, px1 = 1, c1, strands = [], bands = [], jobs = [], tags = [], tip, L = 0, base = 0, xOf, sweep = still ? 1 : 0;
   var LAST = Math.round((Date.parse(DATA.to) - Date.parse('2023-07-01')) / 864e5);
   var SHADE = [.42, .5, .68, 1, .85], SHARE = [26, 14, 22, 38, 20], RUN = 256, PTS = 301, STEP = 3;
-  var SHARED = 'You are a support agent.';
-  var ASKS = ['Order 2281 is late.', 'Refund for 1190?', 'Change my address.', 'Card was declined.', 'Where is my bill?', 'Cancel order 734.', 'Login not working.', 'Item came broken.', 'I need an invoice.', 'Swap for size M.', 'Wrong item sent.', 'Can I pay by UPI?'];
-  var STATES = ['The shared part comes last, so every prompt is read in full.', 'The shared part comes first, byte for byte the same.', 'Read once, then reused by every prompt.'];
+  var STAGES = ['Dial', 'Talk', 'Answer', 'Outcome', 'Mood'], path = [].slice.call($('path').children);
 
   function tag(cls, html) { var e = document.createElement('span'); e.className = 'tag ' + cls; e.innerHTML = html; e.setAttribute('aria-hidden', 'true'); sky.appendChild(e); return e; }
   var FIELD = ['Web and apps', 'Coursework', 'Machine learning', 'LLM systems', 'Research'];
@@ -851,7 +855,7 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
   var JOBS = [['Southern Railway', '2026-03-01', '2026-06-30'], ['Kapture CX', '2026-06-01', null]];
   JOBS.forEach(function (j) { j.tag = tag('', j[0]); });
   var years = [2024, 2025, 2026].map(function (y) { return [tag('axis num', y), Math.round((Date.parse(y + '-01-01') - Date.parse('2023-07-01')) / 864e5)]; }).concat([[tag('axis', 'Today'), LAST]]);
-  state = tag('state', ''); tip = tag('tip num', '');
+  tip = tag('tip num', '');
 
   // How much of each kind of work was going on, day by day: commits smoothed over about a month.
   var DAYS = Math.floor(LAST / STEP) + 1;
@@ -932,37 +936,47 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
     rows();
   }
 
-  // Fig. 2's layout. The same lines, dealt out from top to bottom into rows of prompt.
-  var R = 12, box = {};
+  // Fig. 2's layout. The same lines, now calls, running left to right through five stages.
+  var box = {};
   function rows() {
-    var low = vh < 620;
-    R = narrow ? (low ? 3 : 6) : low ? 7 : 12;
-    var x0 = narrow ? L : W * .5 + 12, x1 = W - L, top = narrow ? (low ? 58 : 78) : H * (low ? .26 : .17), half = (vh - BAR) * .5, bot = narrow ? half - 34 : H * .92;
-    var fs = Math.min(17, (x1 - x0) / 27.6), cw;
-    c1.font = '400 100px ' + getComputedStyle(root).getPropertyValue('--mono'); cw = c1.measureText('0').width / 100;
-    fs = Math.min(17, (x1 - x0) / (49 * cw)); cw *= fs;
-    box = { x0: x0, top: top, pitch: (bot - top) / (R - 1), mid: (top + bot) / 2, fs: fs, cw: cw, s: SHARED.length * cw, strip: narrow ? half : 0 };
-    state.style.left = x0 + 'px'; state.style.top = (narrow ? 10 : low ? 16 : H * .17 - 76) + 'px'; state.style.maxWidth = (x1 - x0) + 'px';
-    strands.slice().sort(function (a, b) { return a.top - b.top; }).forEach(function (s, i, l) {
-      var per = l.length / R; s.row = Math.min(R - 1, Math.floor(i / per)); s.k = Math.floor(i - s.row * per); s.shared = s.k < per * .74;
-      s.off = s.shared ? s.k / (per * .74) * (narrow ? 5 : 7) : (s.k - per * .74) / (per * .26) * 1.2;
-      s.order = i / l.length;
+    var half = (vh - BAR) * .5, x0 = narrow ? L : W * .5 + 12;
+    var top = narrow ? 50 : H * .2, bot = narrow ? half - 22 : H * .8, tall = Math.min((bot - top) / 2, 230);
+    box = { x0: x0, w: W - L - x0, mid: (top + bot) / 2, tall: tall, strip: narrow ? half : 0 };
+    // Text taller than the window sticks by its bottom edge, so all of it can be read.
+    var pin = kap.querySelector('.pin');
+    pin.style.setProperty('--stick', Math.min(BAR, vh - pin.offsetHeight) + 'px');
+    // Where there is little height, some of the lines bow out, or the rest would close into a block.
+    var keep = Math.max(1, Math.ceil(2.2 * strands.length / (2 * tall)));
+    strands.forEach(function (s, i, l) {
+      var u = i / (l.length - 1);
+      s.spare = i % keep > 0;
+      s.order = u; s.v = 2 * u - 1;
+      // Three outcomes, unequal, each a tight bundle.
+      s.g = u < .5 ? -.92 + u * .9 : u < .8 ? .06 + (u - .5) * .9 : .7 + (u - .8) * .9;
+      s.again = i % 5 === 2 ? .035 + (i * 7 % 11) / 11 * .05 : 0;
+      s.low = i * .618 % 1 < .12;
     });
   }
-  // Where the two parts of row r sit. q: 0 shared part last, 1 first. f: 1 when fused into one stem.
-  function seat(r, q, f) {
-    var b = box, u = ASKS[r].length * b.cw, t = ease(part(q, r / R * .45, r / R * .45 + .55)), hop = Math.sin(Math.PI * t) * b.pitch * .3;
-    var y = b.top + r * b.pitch, open = (narrow ? 3 : 5) * b.cw * f;
-    return { sx: b.x0 + (u + b.cw) * (1 - t), sy: (y - hop) + (b.mid - y + hop) * f, ux: b.x0 + (b.s + b.cw) * t + open, uy: y + hop, u: u, t: t };
+  // What each stage does to the calls, column by column. Every stage waits for its turn in q.
+  var squeeze = new Float32Array(PTS), sorted = new Float32Array(PTS);
+  function turn(q, k) { return ease(part(q, k * .19, k * .19 + .2)); }
+  function stages(q) {
+    var talk = turn(q, 1), stem = turn(q, 2), sort = turn(q, 3), mood = turn(q, 4);
+    for (var i = 0; i < PTS; i++) {
+      var t = i / (PTS - 1), p = part(t, .2, .4), voice = .68 + .3 * Math.cos(p * Math.PI * 10) * (.62 + .38 * Math.sin(p * 11));
+      squeeze[i] = (1 + (voice - 1) * talk * ease(clamp(Math.min(p, 1 - p) * 5))) * (1 - .975 * stem * ease(part(t, .4, .47)) * (1 - ease(part(t, .53, .6))));
+      sorted[i] = sort * ease(part(t, .56, .65)) * (1 - mood * ease(part(t, .8, .9)));
+    }
   }
 
   // m: 0 is Fig. 1, 1 is Fig. 2. q: progress through Fig. 2.
   var M = 0, Q = 0, hot = -1;
   function paintLines() {
-    var c = c1, ink = rgb(col.ink), red = rgb(col.red), swap = part(Q, .1, .5), f = ease(part(Q, .58, .84));
+    var c = c1, ink = rgb(col.ink);
+    if (M) stages(Q);
+    var dial = turn(Q, 0), mood = turn(Q, 4);
     c.clearRect(0, 0, W, H);
     if (box.strip && M > .97) { c.fillStyle = col.ground; c.fillRect(0, 0, W, box.strip); }
-    var seats = []; for (var r = 0; r < R; r++) seats.push(seat(r, swap, f));
     var head = L + (W - L) * Math.max(sweep, part(M, 0, .12));  // leaving early finishes the drawing
     c.lineJoin = 'round'; c.lineCap = 'butt';
     // Each band has one ink, thinner where it is narrow. It evens out as the lines leave.
@@ -972,31 +986,26 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
       return g;
     });
     strands.forEach(function (s) {
-      var a = s.a, m = ease(part(M, s.order * .4, s.order * .4 + .6)), e = seats[s.row], i, x, y, px, py;
+      var a = s.a, m = ease(part(M, s.order * .4, s.order * .4 + .6)), i, x, y, px, py;
       if (!m && a[0] > head) return;
       c.globalAlpha = 1;
-      // Where the browser draws in software, one device pixel is far cheaper than anything wider, so lines stay hairlines while
-      // they curve, and thicken only when nearly straight. Moving lines need fewer points, straight ones fewer still.
-      var grown = part(m, .7, 1), hop = m > .7 ? 6 : m ? 2 : 1;  // each divides PTS - 1
-      c.lineWidth = px1 + (1.4 - px1) * grown;
-      // Red while the shared part is read again for every prompt. It is waste until it is at the front.
-      c.strokeStyle = M < .3 ? inks[s.f] : s.shared ? mix(ink, red, part(m, .6, 1) * (1 - part(e.t, .6, 1))) : col.ink;
-      if (M >= .3) c.globalAlpha = .85 + .15 * m;
+      // Where the browser draws in software, one device pixel is far cheaper than anything wider,
+      // so the lines stay hairlines. Moving lines need fewer points.
+      var hop = m ? 2 : 1;  // each divides PTS - 1
+      c.lineWidth = px1;
+      c.strokeStyle = M < .3 ? inks[s.f] : col.ink;
+      if (M >= .3) c.globalAlpha = s.spare ? 1 - m : .85 + .15 * m;
+      if (s.spare && m === 1) return;
       c.beginPath();
       for (i = 0; i < PTS; i += hop) {
         x = a[i * 2]; y = a[i * 2 + 1];
         if (!m && x > head) { if (i) { var g = (head - px) / (x - px); c.lineTo(head, py + (y - py) * g); } break; }
         px = x; py = y;
         if (m) {
-          var t = i / (PTS - 1), tx, ty;
-          if (s.shared) { tx = e.sx + box.s * t; ty = e.sy + 7 + s.off; }
-          else {
-            // Once fused, the thin end grows a stalk back to the shared stem.
-            var from = e.ux - f * (e.ux - box.x0 - box.s), k = ease(clamp(t * 3));
-            tx = from + (e.ux + e.u - from) * t; ty = e.uy + 9 + s.off;
-            if (f) { var d = e.ux - from, xx = clamp((tx - from) / (d || 1)); ty = ty + (box.mid + 10 - ty) * f * (1 - ease(xx)); }
-          }
-          x += (tx - x) * m; y += (ty - y) * m;
+          var t = i / (PTS - 1), v = (s.v + (s.g - s.v) * sorted[i]) * squeeze[i];
+          x += (box.x0 + box.w * t - x) * m; y += (box.mid + box.tall * v - y) * m;
+          // A call nobody picked up stops, and is dialled again.
+          if (s.again && (t > s.again && t < s.again + .022 * dial || t > s.again + .06 && t < s.again + .06 + .022 * dial)) { c.moveTo(x, y); continue; }
         }
         if (i) c.lineTo(x, y); else c.moveTo(x, y);
       }
@@ -1009,33 +1018,32 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
       c.globalAlpha = gone; c.fillStyle = col.ink; c.fillRect(j.x, j.y, Math.min(head, j.stop) - j.x, narrow ? 3 : 5);
     });
     if (gone) { c.globalAlpha = gone * .9; c.fillStyle = col.rule; c.fillRect(L, base + 4, Math.min(head, xOf(LAST)) - L, 1); }
-    // The words on the prompts.
-    var shown = part(M, .86, 1);
+    // The names of the stages, and the score each call ends on.
+    var shown = part(M, .86, 1), at = Math.min(4, Math.floor(Q / .19));
     if (shown) {
-      c.font = '400 ' + box.fs + 'px ' + getComputedStyle(root).getPropertyValue('--mono'); c.textBaseline = 'alphabetic';
-      seats.forEach(function (e, r) {
-        // The two halves of a prompt pass each other, so their words step out until they are clear.
-        var w = shown * (1 - .92 * Math.pow(Math.sin(Math.PI * e.t), .5));
-        c.fillStyle = col.ink; c.globalAlpha = w; c.fillText(ASKS[r], e.ux, e.uy);
-        // One copy comes back when the bars have closed up. Until then they would cross it.
-        var keep = Math.max(1 - part(f, .15, .5), r === R >> 1 ? part(f, .93, 1) : 0);
-        if (keep) { c.globalAlpha = w * keep; c.fillText(SHARED, e.sx, e.sy); }
+      c.font = '500 ' + (narrow ? Math.min(12.5, box.w * .039) : 15) + 'px ' + getComputedStyle(root).getPropertyValue('--sans'); c.textBaseline = 'alphabetic';
+      STAGES.forEach(function (n, k) {
+        c.globalAlpha = shown; c.fillStyle = k <= at ? col.ink : col.rule;
+        c.fillText(n, box.x0 + box.w * k / 5, narrow ? 28 : box.mid - box.tall * 1.12 - 22);
+      });
+      if (mood) strands.forEach(function (s) {
+        if (!s.low || s.spare) return;
+        c.globalAlpha = shown * mood; c.strokeStyle = c.fillStyle = col.red; c.lineWidth = 1.4; c.beginPath();
+        for (var i = PTS - 61; i < PTS; i += 4) c.lineTo(box.x0 + box.w * i / (PTS - 1), box.mid + box.tall * (s.v + (s.g - s.v) * sorted[i]) * squeeze[i]);
+        c.stroke();
       });
     }
+    if (path.at !== at) { path.at = at; path.forEach(function (li, k) { li.classList.toggle('on', k === at); }); }
     c.globalAlpha = 1;
     var lab = (1 - part(M, 0, .22)) * part(sweep, .82, 1);
     tags.concat(JOBS.map(function (j) { return j.tag; })).forEach(function (t, f) { t.style.opacity = hot >= 0 && f < 5 && f !== hot ? lab * .35 : lab; });
     years.forEach(function (y) { y[0].style.opacity = (1 - part(M, 0, .22)) * (xOf(y[1]) < head ? 1 : 0); });
-    var n = f > .5 ? 2 : swap > .5 ? 1 : 0;
-    if (state.n !== n) { state.n = n; state.textContent = STATES[n]; }
-    state.style.color = n ? 'var(--ink)' : 'var(--red)';
-    state.style.opacity = shown;
     $('c1').style.opacity = 1 - part(M, 0, .1);
   }
   scene(function () { return part(-(open.getBoundingClientRect().top - BAR) / open.offsetHeight, .04, narrow ? .9 : .74); }, function (p) { M = p; if (p > .05) point(-1); paintLines(); }, 0);
   scene(held(kap), function (p) { Q = p; if (M > .5) paintLines(); }, 1);
   if (still) {
-    // No movement: the opening graph, then a cut to the finished prompts.
+    // No movement: the opening graph, then a cut to the finished Fig. 2.
     addEventListener('scroll', function () {
       var m = open.getBoundingClientRect().bottom < vh * .55 ? 1 : 0;
       if (m !== M) { M = m; paintLines(); }

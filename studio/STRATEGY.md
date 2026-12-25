@@ -1238,6 +1238,17 @@ and saw no divider between the jobs and the projects.
 - **The portrait is the photo as taken**, in colour, garden included, shown at up to 372px wide
   from a 520px crop. The cut-out had been enlarged past its real size, which made it soft. It is
   the one colour photograph on the page.
-- **Open:** the Kapture section shows one short task from a seven month job. It is to be
-  rewritten around one AI phone call from start to finish, once the client confirms what is
-  live, what was theirs, and what may be public.
+
+## Revision 22: Kapture is the whole job
+
+The client pointed out that the section made a big deal of about 15 days of work in a job of
+seven months. It was the only Kapture work on the resume, so it had become the whole story.
+
+- **One phone call, five stages.** Dial, Talk, Answer, Outcome, Mood. Each stage is something
+  they worked on, and prompt reuse is now only the pinch in the middle.
+- **The hero's lines become the calls.** They straighten, then each stage acts in turn. Some
+  calls are dialled again, speech swells and shrinks them, the shared prompt start draws them
+  into one stem, they split into three outcomes, and a few end in red.
+- **Claims stay at what the log and commits show.** Built, revised, reviewed, taking over.
+  Nothing says live unless the resume does.
+- **Open:** June to early November is missing, and the resume still lists only the vLLM work.

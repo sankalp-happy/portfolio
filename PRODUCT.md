@@ -74,6 +74,16 @@ Real, verified from the incumbent site and resume:
   cache-aware routing; deployed vLLM as a systemd service.
   The benchmark and production numbers are separate measurements and must never be
   averaged, rounded, or reported as one figure.
+- Kapture CX beyond the resume, from the client's own work log and commits, approved for the
+  page on 26 December 2026 without client names, volumes or internal product names. The model
+  they tuned serves the same calls as the rest of this list.
+  - Dialler: built an API that changes retry rules at run time. On a feature branch at last
+    sight, so the page says built and does not say live.
+  - Agent prompts: revised in Hindi and English, including the spoken confirmation.
+  - Outcomes: reviewed the transcript to result code, and reported on how calls ended.
+  - Sentiment: taking over the service, to replace an outside model with a small in-house one.
+    In progress. Nothing has been trained on real data yet.
+  - Not covered by the log: June to early November 2026.
 - Employment: RDSO Documents, Southern Railway, freelance ML/backend engineer, remote,
   March to June 2026. ETag-based crawler for revised standards; weekly cron; delta sync
   only; superseded documents archived rather than deleted.
