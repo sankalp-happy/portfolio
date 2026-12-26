@@ -77,7 +77,7 @@ section:focus{outline:none}
 .wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
 .gap{padding-top:var(--gap)}
 /* Jumps land on the heading, not on the space above it. */
-section[id],article[id],#switchboard{scroll-margin-top:calc(24px - var(--gap))}
+section[id],article[id],#switchboard,#skills{scroll-margin-top:calc(24px - var(--gap))}
 #top{scroll-margin-top:0}
 .big{font-size:clamp(2.1rem,4.4vw,4rem)}
 .num{font-variant-numeric:tabular-nums}
@@ -216,7 +216,12 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1.5px var(--i
 .proj{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:22px}
 .proj h2,.proj h3{grid-column:1/6}
 .proj .txt{grid-column:7/-1;display:grid;gap:1.05em}
-.proj .txt>p:first-child{color:var(--ink);font-size:1.3125rem;line-height:1.4;letter-spacing:-.008em}
+@media (max-width:859px){.nav .wide{display:none}}
+.limits .txt>p:first-child{color:var(--ink);font-size:1.3125rem;line-height:1.4;letter-spacing:-.008em}
+.brief{display:grid;grid-template-columns:4.4rem 1fr;gap:.85em 16px;align-items:baseline;margin:0}
+.brief dt{font-weight:500;color:var(--ink-3)}
+.brief dd{margin:0}
+.brief dt:first-child+dd{color:var(--ink);font-size:1.3125rem;line-height:1.4;letter-spacing:-.008em}
 .links{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:500}
 .links a{padding-block:6px}
 figure{margin:0}
@@ -394,6 +399,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .face{display:block;width:100%;max-width:372px;height:auto;justify-self:end;clip-path:inset(calc((1 - var(--w,1))*100%) 0 0 0)}
 @media (max-width:859px){.end{grid-template-columns:1fr;row-gap:48px}.face{max-width:320px;justify-self:start}}
 .contact h2{font-size:clamp(2.2rem,4.7vw,4.75rem);line-height:1.02;letter-spacing:-.034em;max-width:17ch}
+.based{margin-top:1.1em}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:clamp(32px,4vw,56px)}
 .mail>a{font-size:clamp(1.125rem,2vw,1.625rem);font-weight:500;letter-spacing:-.012em;overflow-wrap:anywhere}
 .foot{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:18px;border-top:1px solid var(--rule)}
@@ -441,6 +447,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 <nav class="nav" aria-label="Sections">
   <ul>
     <li><a href="#experience">Experience</a></li>
+    <li class="wide"><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#ledger">Awards</a></li>
     <li><a href="#limits">Limits</a></li>
@@ -478,11 +485,11 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <p class="when">Machine learning intern<br>Bengaluru, June 2026 to present</p>
     <p class="lede">AI agents that call customers on the phone. I work on five parts of each call.</p>
     <ol class="path" id="path">
-      <li><h4>Dial</h4><p>When a call does not go through, the system tries again. I built an API to change those retry rules while it is running. Without it, every change means editing a file and rebuilding the app.</p></li>
-      <li><h4>Talk</h4><p>I rewrote parts of the agent’s instructions in Hindi and English, including how it repeats back what the customer agreed to.</p></li>
-      <li><h4>Think</h4><p>I tuned vLLM, the software that runs the 31B AI model on H200 GPUs. Every request repeats the same instructions, so I put them first. The model now reads them once and the same machine handles more requests. I also tested two ways to shrink the model, GPTQ and AWQ.</p></li>
-      <li><h4>Result</h4><p>After a call, code reads the transcript and records how it ended. I reviewed that code and reported on the results.</p></li>
-      <li><h4>Mood</h4><p>Another service scores how the customer felt. I am taking it over, to replace the outside AI model with a small one trained in house. This is still in progress.</p></li>
+      <li><h4>Dial</h4><p>Built an API that changes the call retry rules while the system is running, instead of editing a file and rebuilding the app.</p></li>
+      <li><h4>Talk</h4><p>Rewrote parts of the agent’s instructions in Hindi and English, including how it repeats back what the customer agreed to.</p></li>
+      <li><h4>Think</h4><p>Helped the same machine handle more requests by tuning vLLM, the software that runs the 31B AI model. Put the instructions that every request repeats first, so the model reads them once. Also tested GPTQ and AWQ, two ways to shrink the model, on H200 GPUs.</p></li>
+      <li><h4>Result</h4><p>Reviewed the code that reads each call’s transcript and records how it ended, and reported on the results.</p></li>
+      <li><h4>Mood</h4><p>Taking over the service that scores how the customer felt, to replace an outside AI model with a small one trained in house. In progress.</p></li>
     </ol>
     <p class="cap">Fig. 2. Each line is an example phone call. Red means the customer ended up unhappy.<span class="vh"> The calls run left to right through five stages. Some are dialled again. They swell and shrink like speech, close into one stem where the instructions are shared, split into three results, and end in a mood score.</span></p>
   </div></div>
@@ -494,9 +501,12 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="txt">
       <h3 class="big">Southern Railway</h3>
       <p class="when">ML and backend engineer, freelance team<br>Remote, March to June 2026</p>
-      <p class="lede">When a railway engineering standard is updated, engineers need the new version. We built a crawler that finds it on an internal network and passes it on.</p>
-      <p>The website that holds these documents keeps the same link when a file changes. Our first version only checked the links. They looked the same every week, so it reported nothing while the documents were being updated.</p>
-      <p>What does change is the ETag, a short code the server sends with each file. The crawler saves that code and checks it again every week. A different code means the document has changed. Only the changes are sent on, and old versions are kept.</p>
+      <dl class="brief">
+        <dt>What</dt><dd>A tool that notices when a railway engineering standard is updated and passes the change on.</dd>
+        <dt>Why</dt><dd>The source website keeps the same link when a file changes. Our first version only checked links, so it missed the updates.</dd>
+        <dt>How</dt><dd>Once a week it checks the ETag, a short code the server sends with each file. A different code means the document has changed.</dd>
+        <dt>Result</dt><dd>The weekly check caught updated standards. Only the changes were sent out, and old versions were archived, not deleted.</dd>
+      </dl>
     </div>
     <figure id="fig-3" aria-labelledby="c3">
       <div class="weeks" id="weeks" role="img" aria-label="Five weekly checks of one document. Its address is the same every week. Its ETag changes in week four.">
@@ -509,6 +519,19 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
       <figcaption id="c3">Fig. 3. One document, checked once a week. The address and codes are made up.</figcaption>
     </figure>
   </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="wrap gap" id="skills" tabindex="-1" aria-labelledby="h-skills">
+  <h2 class="big" id="h-skills">Skills</h2>
+  <ul class="rows">
+    <li><h3>Running AI models</h3><p>vLLM, prompt caching, GPTQ and AWQ, speed testing on GPUs</p><p class="with">See Kapture CX</p></li>
+    <li><h3>Building with LLMs</h3><p>RAG, vector databases, LangChain, OpenAI and Gemini APIs</p><p class="with">See SwitchBoard, Hybrid search</p></li>
+    <li><h3>Machine learning</h3><p>PyTorch, TensorFlow, Scikit-learn, XGBoost, NLTK, NumPy, Pandas</p><p class="with">See Kab Tak?, Dropout from scratch</p></li>
+    <li><h3>Backend and data</h3><p>Python, FastAPI, Node.js, Express.js, SQL, MongoDB, Redis</p><p class="with">See SwitchBoard, PharmaGuard</p></li>
+    <li><h3>Web</h3><p>JavaScript, React, HTML, CSS</p><p class="with">See PharmaGuard</p></li>
+    <li><h3>Cloud and tools</h3><p>AWS, Docker, CI/CD, Git</p><p class="with">See SwitchBoard, Red Agent</p></li>
+  </ul>
 </section>
 
 <!-- ============ WORK ============ -->
@@ -528,9 +551,13 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">Kab Tak?</h3>
       <div class="txt">
-        <p>The name is Hindi for “Until when?”. It is what a shop owner asks about a customer who has not paid. Here they can ask it on WhatsApp, by text or voice note.</p>
-        <p>It looks at each customer’s bills, paid and unpaid, to learn how late they usually pay. Then it plays out the next 90 days 1,000 times. Move the slider to make the biggest customer pay later. Nothing else changes, so every line that drops does so because of that one customer.</p>
-        <p>The AI only reads the question. All the numbers come from the simulation. It was built in 48 hours at Srujana Tech Fest 2026, where it was runner-up.</p>
+        <dl class="brief">
+          <dt>What</dt><dd>A WhatsApp assistant that warns small shop owners before they run out of cash.</dd>
+          <dt>Why</dt><dd>When customers pay late, an owner can run short without seeing it coming. The name is Hindi for “until when?”, the question they ask about a late payment.</dd>
+          <dt>How</dt><dd>It learns how late each customer usually pays from their past and open bills, then plays out the next 90 days 1,000 times. The AI only reads the question. The simulation makes every number.</dd>
+          <dt>Result</dt><dd>Runner-up at Srujana Tech Fest 2026. Our team built it in 48 hours, with voice notes in Hindi and Marathi. Try it below by making the biggest customer pay later.</dd>
+          <dt>Tools</dt><dd>Python, FastAPI, NumPy, Docker</dd>
+        </dl>
         <div class="links"><a href="https://github.com/sankalp-happy/Srujana_hackathon2026_KabTak" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -562,8 +589,13 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">SwitchBoard</h3>
       <div class="txt">
-        <p>Your app talks to one address. SwitchBoard passes each request to an AI provider, and remembers questions it has already answered.</p>
-        <p>It accepts the same requests as OpenAI’s API and sends them to Groq, Google or Anthropic, whichever you pick in the settings. Providers limit how much each API key can be used. When one key reaches its limit, SwitchBoard moves to the next key for that provider. Switching to a different provider is not built yet.</p>
+        <dl class="brief">
+          <dt>What</dt><dd>One address that lets an app use three AI providers, Groq, Google and Anthropic.</dd>
+          <dt>Why</dt><dd>Providers limit how much each API key can be used, and paying an AI to answer the same question twice is a waste.</dd>
+          <dt>How</dt><dd>Apps call it the same way they call OpenAI. When a key reaches its limit, it moves to the next key for that provider. It saves answers and reuses them for similar questions.</dd>
+          <dt>Result</dt><dd>Live, open source, and it has handled real traffic. A reworded question can be answered without calling an AI. Moving to another provider when one fails is not built yet.</dd>
+          <dt>Tools</dt><dd>Python, FastAPI, Redis, Docker, Prometheus, Grafana</dd>
+        </dl>
         <div class="links"><a href="https://switchboard-tau-ruby.vercel.app" target="_blank" rel="noopener noreferrer">Live site<span class="vh">, opens in a new tab</span></a><a href="https://github.com/sankalp-happy/switchboard" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -599,8 +631,13 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">PharmaGuard</h3>
       <div class="txt">
-        <p>Your genes can change how a medicine works for you. PharmaGuard reads a patient’s genetic file and gives advice on prescribing.</p>
-        <p>The AI does not make the decision. Fixed rules, based on the CPIC medical guidelines, do that. Once the decision is final, the AI writes the explanation a doctor reads.</p>
+        <dl class="brief">
+          <dt>What</dt><dd>A web app that reads a patient’s genetic file and gives doctors advice on prescribing.</dd>
+          <dt>Why</dt><dd>Genes can change how a medicine works for a person. An AI can be wrong, so it should not make that decision.</dd>
+          <dt>How</dt><dd>Fixed rules, based on the CPIC medical guidelines, make every decision. The AI only writes the explanation, after the decision is final.</dd>
+          <dt>Result</dt><dd>Built by a team of four and live online. If the AI fails, the doctor still gets the same recommendation. It has not been clinically tested.</dd>
+          <dt>Tools</dt><dd>Python, FastAPI, React, PharmCAT, Llama 3.3, Docker</dd>
+        </dl>
         <div class="links"><a href="https://pharmaguard-tbo.netlify.app" target="_blank" rel="noopener noreferrer">Live site<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -635,8 +672,13 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">Hidden calls in Python</h3>
       <div class="txt">
-        <p>Some tools read Python code and map which function calls which. They are mostly tested on tiny examples. With four co-authors, I ran two of them on real open-source projects. We then compared their maps with the calls that happened when each project’s own tests ran.</p>
-        <p>People usually blame reflection, where code looks up a function while it runs. That caused very few of the missed calls. Most were functions the code never calls by name, like the one that runs when you write a plus sign. Most of the rest had a name that several classes share.</p>
+        <dl class="brief">
+          <dt>What</dt><dd>A research study, with four co-authors, of the function calls that Python code tools miss.</dd>
+          <dt>Why</dt><dd>These tools map which function calls which, but they are mostly tested on tiny examples. That says little about real projects.</dd>
+          <dt>How</dt><dd>We ran two of them on real open-source projects. Then we compared their maps with the calls that happened when each project’s own tests ran.</dd>
+          <dt>Result</dt><dd>Most missed calls went to functions the code never names, like the one that runs when you write a plus sign. Reflection, where code looks up a function while it runs, usually gets the blame but caused very few. The paper is written, not yet published.</dd>
+          <dt>Tools</dt><dd>Python, PyCG, Pyright</dd>
+        </dl>
         <div class="links"><a href="https://github.com/sankalp-happy/python-callgraph-gaps" target="_blank" rel="noopener noreferrer">Paper, code and data<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -714,6 +756,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 <section class="wrap gap contact" id="contact" tabindex="-1" aria-labelledby="h-contact">
   <div class="end"><div>
   <h2 id="h-contact">If you are putting a model somewhere it can do damage, I would like to hear about it.</h2>
+  <p class="lede based">I am based in Bengaluru and graduate in July 2027.</p>
   <div class="mail">
     <a href="mailto:sankalpshankar02@gmail.com">sankalpshankar02@gmail.com</a>
     <button class="btn" id="copy" type="button" hidden><span aria-live="polite">Copy address</span></button>

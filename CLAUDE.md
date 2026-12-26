@@ -11,7 +11,7 @@ node studio/check.mjs           # Fig. 4 engine, Fig. 1 data and the copy rules 
 node studio/commits.mjs         # prints a fresh DATA line for Fig. 1 (needs gh)
 ```
 
-One continuous scroll: opening, Experience, Projects (`#projects`), Awards (`#ledger`), Limits,
+One continuous scroll: opening, Experience, Skills, Projects (`#projects`), Awards (`#ledger`), Limits,
 Contact. The old ids are kept so existing deep links work. The opening graph is about him,
 not about a project; that was the client's explicit correction, so keep it that way.
 
@@ -53,6 +53,8 @@ Hard rules that are easy to break by accident:
 
 - Plain words. The client found the old copy hard to understand. Short everyday sentences, one
   idea each. Explain a technical term where it first appears, or leave it out.
+- Every project, and the railway job, is a `dl.brief` with the same rows, What, Why, How,
+  Result, Tools. Kapture's lines start with a verb and the outcome. Say when a team built it.
 - The five band names on `Fig. 1` (`FIELD`) set how wide the graph is, so keep them about as
   short as "Learning the basics".
 - No colons as mid-sentence connectors. A colon before a list or a real example is

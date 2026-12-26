@@ -90,6 +90,10 @@ Real, verified from the incumbent site and resume:
 - Projects: PharmaGuard, SwitchBoard, MediAssist AI, Red Agent, VaidyaBot, Nirpeksha,
   Hybrid Semantic Search Engine, Groundwater Level Predictor, Neural Network from
   Scratch.
+- Teams, from the public repos: PharmaGuard was built by four people. Kab Tak? was a team
+  hackathon entry. The call-graph study has five authors including the client.
+- PharmaGuard hosting is unclear. The resume says AWS and the repo README says Azure, so the
+  page names neither.
 - Competition results: 7 wins total, including 1st place state level (VaidyaBot),
   48-hour hackathon runner-up (MediAssist AI), 3rd place zonal (Nirpeksha), 2 national
   AI ideathon titles, overall champions at XActitude (Kristu Jayanti College), gold in

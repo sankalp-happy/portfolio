@@ -1263,3 +1263,13 @@ The client liked the page and could not follow the wording.
   Learning the basics, Teaching machines, Putting AI to work, Finding blind spots.
 - **Kapture's stages** are Dial, Talk, Think, Result, Mood. Record is now Awards.
 - **Kept on purpose:** the approved headline, and the closing line in the client's voice.
+
+## Revision 24: Easy for a recruiter to skim
+
+- **One shape for every project.** What, Why, How, Result, Tools. A recruiter can read only
+  What and Result and still have the story.
+- **Skills** is a short table before Projects. Skills come from the resume, and each row points
+  to where the work can be seen on the page. On phones it is left out of the menu for room.
+- **Contact** says where the client is based and when they graduate.
+- **Open:** the Kapture speed numbers are still off the page, and what the client is looking
+  for (role, start date) is not stated because they have not said.
