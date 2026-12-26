@@ -1252,3 +1252,14 @@ seven months. It was the only Kapture work on the resume, so it had become the w
 - **Claims stay at what the log and commits show.** Built, revised, reviewed, taking over.
   Nothing says live unless the resume does.
 - **Open:** June to early November is missing, and the resume still lists only the vLLM work.
+
+## Revision 23: Plain words
+
+The client liked the page and could not follow the wording.
+
+- **Every section rewritten** in short everyday sentences. Tool names stay only where an
+  engineer would look for them, next to what they do.
+- **The bands of Fig. 1 say what the client was doing**, not which subject it was. Building websites,
+  Learning the basics, Teaching machines, Putting AI to work, Finding blind spots.
+- **Kapture's stages** are Dial, Talk, Think, Result, Mood. Record is now Awards.
+- **Kept on purpose:** the approved headline, and the closing line in the client's voice.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sankalp Shankar, machine learning engineer</title>
-<meta name="description" content="Sankalp Shankar, machine learning engineer in Bengaluru. LLM serving, an LLM gateway, and three years of public work drawn as one graph.">
+<meta name="description" content="Sankalp Shankar, machine learning engineer in Bengaluru. AI phone agents, hackathon projects and three years of public work drawn as one graph.">
 <meta name="color-scheme" content="light dark">
 <script>
 // Before first paint, so the wrong ground never flashes. A stored choice wins, then the OS.
@@ -20,9 +20,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sankalpshankar.netlify.app/">
 <meta property="og:title" content="Sankalp Shankar, machine learning engineer">
-<meta property="og:description" content="LLM serving, an LLM gateway, and three years of public work drawn as one graph.">
+<meta property="og:description" content="AI phone agents, hackathon projects and three years of public work drawn as one graph.">
 <meta property="og:image" content="https://sankalpshankar.netlify.app/share.png">
-<meta property="og:image:alt" content="Public work since July 2023 drawn as a flowing graph of fine lines, one band each for web, coursework, machine learning, LLM systems and research, widest in 2026.">
+<meta property="og:image:alt" content="Public work since July 2023 drawn as a flowing graph of fine lines, one band each for building websites, learning the basics, teaching machines, putting AI to work and finding blind spots, widest in 2026.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131614'/%3E%3Cg fill='none' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17h7l5-9h10M5 17h22' stroke='%23E8EBE6'/%3E%3Cpath d='M5 17h7l5 8h10' stroke='%23F2583A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -442,7 +442,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
   <ul>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#ledger">Record</a></li>
+    <li><a href="#ledger">Awards</a></li>
     <li><a href="#limits">Limits</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -453,7 +453,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 
 <div class="act" id="act">
 <div class="sky" id="sky">
-  <canvas id="lines" role="img" aria-label="A flowing graph from July 2023 to now, with one band for each kind of work, wider when there was more of it. It starts as a thin stream of web work. Coursework and machine learning join late in 2024. LLM systems and research swell to their widest in 2026. Two bars underneath mark the jobs at Southern Railway and Kapture CX."></canvas>
+  <canvas id="lines" role="img" aria-label="A flowing graph from July 2023 to now, with one band for each kind of work, wider when there was more of it. It starts as a thin stream of websites. College basics and machine learning join late in 2024. AI tools and research swell to their widest in 2026. Two bars underneath mark the jobs at Southern Railway and Kapture CX."></canvas>
 </div>
 
 <!-- ============ OPENING ============ -->
@@ -467,7 +467,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
       <a class="btn" href="sankalp-shankar-resume.pdf" target="_blank" rel="noopener noreferrer">Read the résumé<span class="vh">, PDF, opens in a new tab</span></a>
     </div>
   </div>
-  <figure><figcaption id="c1">Fig. 1. My public commits by kind of work. A band is wider when I was doing more of it. The two bars are jobs, where the code is private.</figcaption></figure>
+  <figure><figcaption id="c1">Fig. 1. My public code since 2023. A band gets wider when I did more of that work. The two bars are my jobs, where the code is private.</figcaption></figure>
 </section>
 
 <!-- ============ EXPERIENCE ============ -->
@@ -476,15 +476,15 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
   <div class="wrap"><div class="pin">
     <h3 class="big">Kapture CX</h3>
     <p class="when">Machine learning intern<br>Bengaluru, June 2026 to present</p>
-    <p class="lede">AI agents that phone customers. I work on several parts of the path a call takes.</p>
+    <p class="lede">AI agents that call customers on the phone. I work on five parts of each call.</p>
     <ol class="path" id="path">
-      <li><h4>Dial</h4><p>Built an API that changes the dialler’s retry rules while it runs. Without it, a new limit means editing a file and making a new build.</p></li>
-      <li><h4>Talk</h4><p>Revised the agent’s prompts in Hindi and English, including how it repeats back what a customer agreed to.</p></li>
-      <li><h4>Answer</h4><p>Tuned vLLM for a 31B model on H200s and reordered its prompts, so the start they share is read once. The same box now holds more requests. Also benchmarked GPTQ and AWQ quantization, and argued for cache-aware routing.</p></li>
-      <li><h4>Outcome</h4><p>Reviewed the code that turns a transcript into a result, and reported on how calls ended.</p></li>
-      <li><h4>Mood</h4><p>Taking over the service that scores customer sentiment, to move it from an outside model to a small one trained in house. In progress.</p></li>
+      <li><h4>Dial</h4><p>When a call does not go through, the system tries again. I built an API to change those retry rules while it is running. Without it, every change means editing a file and rebuilding the app.</p></li>
+      <li><h4>Talk</h4><p>I rewrote parts of the agent’s instructions in Hindi and English, including how it repeats back what the customer agreed to.</p></li>
+      <li><h4>Think</h4><p>I tuned vLLM, the software that runs the 31B AI model on H200 GPUs. Every request repeats the same instructions, so I put them first. The model now reads them once and the same machine handles more requests. I also tested two ways to shrink the model, GPTQ and AWQ.</p></li>
+      <li><h4>Result</h4><p>After a call, code reads the transcript and records how it ended. I reviewed that code and reported on the results.</p></li>
+      <li><h4>Mood</h4><p>Another service scores how the customer felt. I am taking it over, to replace the outside AI model with a small one trained in house. This is still in progress.</p></li>
     </ol>
-    <p class="cap">Fig. 2. Each line stands for a call, drawn for this page. The red ones end unhappy.<span class="vh"> The calls run left to right through five stages. Some are dialled again. They swell and shrink like speech, close into one stem where the prompts share a start, split into three outcomes, and end in a score.</span></p>
+    <p class="cap">Fig. 2. Each line is an example phone call. Red means the customer ended up unhappy.<span class="vh"> The calls run left to right through five stages. Some are dialled again. They swell and shrink like speech, close into one stem where the instructions are shared, split into three results, and end in a mood score.</span></p>
   </div></div>
 </section>
 </div>
@@ -494,9 +494,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="txt">
       <h3 class="big">Southern Railway</h3>
       <p class="when">ML and backend engineer, freelance team<br>Remote, March to June 2026</p>
-      <p class="lede">Getting revised engineering standards off an internal railway network and in front of the engineers who need them.</p>
-      <p>The source portal reuses a document’s URL when it revises the file. The first build watched the links, found them unchanged every week, and passed nothing on while standards were being revised underneath it.</p>
-      <p>The ETag is the one thing that moves. The crawler stores one per URL and treats a change as evidence that a document was revised. Only changed rows leave the network, on a weekly cron, and nothing is deleted.</p>
+      <p class="lede">When a railway engineering standard is updated, engineers need the new version. We built a crawler that finds it on an internal network and passes it on.</p>
+      <p>The website that holds these documents keeps the same link when a file changes. Our first version only checked the links. They looked the same every week, so it reported nothing while the documents were being updated.</p>
+      <p>What does change is the ETag, a short code the server sends with each file. The crawler saves that code and checks it again every week. A different code means the document has changed. Only the changes are sent on, and old versions are kept.</p>
     </div>
     <figure id="fig-3" aria-labelledby="c3">
       <div class="weeks" id="weeks" role="img" aria-label="Five weekly checks of one document. Its address is the same every week. Its ETag changes in week four.">
@@ -506,7 +506,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
         <b>ETag</b><code>"a41f"</code><code>"a41f"</code><code>"a41f"</code><code class="bad">"9c07"</code><code>"9c07"</code>
         <div class="ln"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 20H60"/><path d="M60 52H100"/><path class="bad" d="M60 20V52"/></svg></div>
       </div>
-      <figcaption id="c3">Fig. 3. One document checked every week, with an invented address and tags.</figcaption>
+      <figcaption id="c3">Fig. 3. One document, checked once a week. The address and codes are made up.</figcaption>
     </figure>
   </div>
 </section>
@@ -517,10 +517,10 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
   <div class="flip chap"><div class="wrap">
     <h2 id="h-projects">Projects</h2>
     <ul>
-      <li><a href="#kabtak"><b>Kab Tak?</b><span>Cash flow for small shops, asked on WhatsApp</span></a></li>
-      <li><a href="#switchboard"><b>SwitchBoard</b><span>One endpoint in front of three LLM providers</span></a></li>
-      <li><a href="#pharmaguard"><b>PharmaGuard</b><span>Guidance the model cannot change</span></a></li>
-      <li><a href="#callgraphs"><b>Python call graphs</b><span>A study of the calls that tools miss</span></a></li>
+      <li><a href="#kabtak"><b>Kab Tak?</b><span>Warns small shops before cash runs out</span></a></li>
+      <li><a href="#switchboard"><b>SwitchBoard</b><span>One address for three AI providers</span></a></li>
+      <li><a href="#pharmaguard"><b>PharmaGuard</b><span>Medicine advice the AI cannot change</span></a></li>
+      <li><a href="#callgraphs"><b>Hidden calls in Python</b><span>A study of what code tools miss</span></a></li>
     </ul>
   </div></div>
 
@@ -528,9 +528,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">Kab Tak?</h3>
       <div class="txt">
-        <p>“Until when?” in Hindi. It is what a shop owner asks about a customer who has not paid, and here they can ask it on WhatsApp, by text or voice note.</p>
-        <p>It learns how late each buyer really pays from that buyer’s own invoices, including the ones still open. Then it plays the next 90 days out 1,000 times. Every what-if reuses the same random numbers, so when the slider moves, the lines bend because the customer paid later and for no other reason.</p>
-        <p>The language model only reads the question. The simulator makes every number. Built in 48 hours at Srujana Tech Fest 2026, where it was runner-up.</p>
+        <p>The name is Hindi for “Until when?”. It is what a shop owner asks about a customer who has not paid. Here they can ask it on WhatsApp, by text or voice note.</p>
+        <p>It looks at each customer’s bills, paid and unpaid, to learn how late they usually pay. Then it plays out the next 90 days 1,000 times. Move the slider to make the biggest customer pay later. Nothing else changes, so every line that drops does so because of that one customer.</p>
+        <p>The AI only reads the question. All the numbers come from the simulation. It was built in 48 hours at Srujana Tech Fest 2026, where it was runner-up.</p>
         <div class="links"><a href="https://github.com/sankalp-happy/Srujana_hackathon2026_KabTak" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -550,9 +550,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
         <input id="late" type="range" min="0" max="45" step="1" value="20">
       </div>
       <p><strong class="num" id="shortout"></strong>run out of cash within 90 days</p>
-      <p><strong class="num" id="safeout"></strong>is as late as they can be before more than 5 in 100 run short</p>
+      <p><strong class="num" id="safeout"></strong>is the longest delay that keeps the risk at 5 in 100 or less</p>
     </div>
-    <div class="wrap"><figcaption id="c4">Fig. 4. A cut-down version of the Kab Tak? engine, computed in your browser. The shop and its customers are invented.</figcaption></div>
+    <div class="wrap"><figcaption id="c4">Fig. 4. A small version of the Kab Tak? engine, running in your browser. The shop and its customers are invented.</figcaption></div>
     <p class="wrap no-js-note">The simulation needs JavaScript. The rest of the page does not.</p>
   </figure>
   </div>
@@ -562,8 +562,8 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">SwitchBoard</h3>
       <div class="txt">
-        <p>An LLM gateway that keeps three providers behind one endpoint, and recognises a question it has already answered.</p>
-        <p>One OpenAI-compatible endpoint sits in front of Groq, Google or Anthropic, whichever the config names. When a key hits a rate limit, the request moves to the next key for that provider, tracked from the quota each response reports. Failing over to a second provider when the first runs dry is not built yet.</p>
+        <p>Your app talks to one address. SwitchBoard passes each request to an AI provider, and remembers questions it has already answered.</p>
+        <p>It accepts the same requests as OpenAI’s API and sends them to Groq, Google or Anthropic, whichever you pick in the settings. Providers limit how much each API key can be used. When one key reaches its limit, SwitchBoard moves to the next key for that provider. Switching to a different provider is not built yet.</p>
         <div class="links"><a href="https://switchboard-tau-ruby.vercel.app" target="_blank" rel="noopener noreferrer">Live site<span class="vh">, opens in a new tab</span></a><a href="https://github.com/sankalp-happy/switchboard" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -572,26 +572,26 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
         <div class="req" data-s="0" data-hit="0" style="--s:0;--i:0">
           <p class="ask" style="color:var(--ink)"><span>“Say hi in five words.”</span><small>First time asked</small></p>
           <div class="track"><span class="tail"></span><span class="run"></span></div>
-          <p class="verdict"><span><b>Groq answers</b><small>nothing cached, 424 ms</small></span></p>
+          <p class="verdict"><span><b>Groq answers</b><small>new question, 424 ms</small></span></p>
         </div>
         <div class="req" data-s="1" data-hit="1" style="--s:1;--i:1">
           <p class="ask" style="color:var(--ink)"><span>“Say hi in five words.”</span><small>Same words</small></p>
           <div class="track"><span class="tail"></span><span class="run"></span></div>
-          <p class="verdict"><span><b>From cache</b><small>similarity 1.0000</small></span></p>
+          <p class="verdict"><span><b>Saved answer</b><small>similarity 1.0000</small></span></p>
         </div>
         <div class="req" data-s=".9144" data-hit="1" style="--s:.4293;--i:2">
           <p class="ask" style="color:var(--ink)"><span>“Greet me using five words.”</span><small>Different words, same question</small></p>
           <div class="track"><span class="tail"></span><span class="run"></span></div>
-          <p class="verdict"><span><b id="v3">From cache</b><small>similarity 0.9144</small></span></p>
+          <p class="verdict"><span><b id="v3">Saved answer</b><small>similarity 0.9144</small></span></p>
         </div>
         <div class="gate" aria-hidden="true"><i></i></div>
         <div class="dial">
           <input id="thr" type="range" min="0.85" max="1" step="0.005" value="0.9" aria-describedby="thrsay">
           <div class="scale num" aria-hidden="true"><span style="left:0">0.85</span><span style="left:33.333%">0.90</span><span style="left:66.667%">0.95</span><span style="left:100%">1.00</span></div>
-          <label for="thr">Similarity needed to count as the same question</label>
+          <label for="thr">How similar two questions must be to count as the same</label>
         </div>
       </div>
-      <figcaption id="c5">Fig. 5. <span id="thrsay" aria-live="polite">At 0.90, the shipped setting, the rephrasing comes back from cache and no LLM is called.</span> Prompts, similarities and the 424 ms were read off the deployed gateway.</figcaption>
+      <figcaption id="c5">Fig. 5. <span id="thrsay" aria-live="polite">At 0.90, the setting SwitchBoard uses, the reworded question gets the saved answer and no AI is called.</span> The questions, similarity scores and 424 ms come from the live system.</figcaption>
     </figure>
   </article>
 
@@ -599,44 +599,44 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <div class="proj">
       <h3 class="big">PharmaGuard</h3>
       <div class="txt">
-        <p>Prescribing guidance read off a genomic file, in a system where the model does not get to make the call.</p>
-        <p>A VCF goes in and CPIC-guided guidance comes out. A deterministic risk engine makes every clinical decision. The model writes one thing, the explanation a clinician reads, after the decision is final.</p>
+        <p>Your genes can change how a medicine works for you. PharmaGuard reads a patient’s genetic file and gives advice on prescribing.</p>
+        <p>The AI does not make the decision. Fixed rules, based on the CPIC medical guidelines, do that. Once the decision is final, the AI writes the explanation a doctor reads.</p>
         <div class="links"><a href="https://pharmaguard-tbo.netlify.app" target="_blank" rel="noopener noreferrer">Live site<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
     <div class="run6" id="run6"><figure class="fig" id="fig-6" aria-labelledby="c6">
-      <div class="seg" role="radiogroup" aria-label="State of the language model">
-        <label><input type="radio" name="llm" value="up" checked><span>Model running</span></label>
-        <label><input type="radio" name="llm" value="down"><span>Model down</span></label>
+      <div class="seg" role="radiogroup" aria-label="Is the AI running">
+        <label><input type="radio" name="llm" value="up" checked><span>AI running</span></label>
+        <label><input type="radio" name="llm" value="down"><span>AI down</span></label>
       </div>
       <div class="flow" id="flow">
         <div class="zone" aria-hidden="true"></div>
         <div class="side o1" style="grid-area:1/1/2/4">Decides</div>
         <div class="side o7" style="grid-area:1/6">Explains</div>
-        <div class="node o2" style="grid-area:2/1">VCF file<small>A patient’s genetic variants</small></div>
+        <div class="node o2" style="grid-area:2/1">VCF file<small>A patient’s genetic data</small></div>
         <div class="wire o3" style="grid-area:2/2" aria-hidden="true"><b></b></div>
-        <div class="node o4" style="grid-area:2/3">Risk engine<small>PharmCAT and CPIC rules. No model anywhere in it</small></div>
+        <div class="node o4" style="grid-area:2/3">Risk engine<small>Fixed rules from PharmCAT and CPIC. No AI inside</small></div>
         <div class="wire cross" style="grid-area:2/4/3/6" aria-hidden="true"><b></b></div>
-        <div class="node llm o8" style="grid-area:2/6">Llama 3.3<small>Handed a recommendation that is already final</small></div>
+        <div class="node llm o8" style="grid-area:2/6">Llama 3.3<small>The AI. It gets a decision that is already final</small></div>
         <div class="wire v o5" style="grid-area:3/3" aria-hidden="true"><b></b></div>
         <div class="wire v o9" style="grid-area:3/6" aria-hidden="true"><b></b></div>
-        <div class="gets o6" style="grid-area:4/3">Recommendation<small>The clinician gets this either way</small></div>
+        <div class="gets o6" style="grid-area:4/3">Recommendation<small>The doctor gets this either way</small></div>
         <div class="gets lost o9b" style="grid-area:4/6">Explanation
           <div class="prose" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
-          <div class="gone">Not written. The recommendation has not changed.</div>
+          <div class="gone">Not written. The recommendation stays the same.</div>
         </div>
       </div>
-      <figcaption id="c6">Fig. 6. One arrow crosses the red line and none comes back.</figcaption>
+      <figcaption id="c6">Fig. 6. One arrow crosses the red line to the AI. None comes back.</figcaption>
     </figure></div>
   </div></article>
   </div>
 
   <article class="wrap gap" id="callgraphs">
     <div class="proj">
-      <h3 class="big">What Python call graphs miss</h3>
+      <h3 class="big">Hidden calls in Python</h3>
       <div class="txt">
-        <p>A study of open-source Python projects, written with four co-authors. Tools that map which function calls which are mostly tested on tiny examples, so we ran two of them on real projects and compared the answer with the calls the projects’ own tests made.</p>
-        <p>Reflection usually gets the blame for missed calls. It was a sliver of them. Most went to functions the caller never calls by name, and most of the rest to a method name that several classes share.</p>
+        <p>Some tools read Python code and map which function calls which. They are mostly tested on tiny examples. With four co-authors, I ran two of them on real open-source projects. We then compared their maps with the calls that happened when each project’s own tests ran.</p>
+        <p>People usually blame reflection, where code looks up a function while it runs. That caused very few of the missed calls. Most were functions the code never calls by name, like the one that runs when you write a plus sign. Most of the rest had a name that several classes share.</p>
         <div class="links"><a href="https://github.com/sankalp-happy/python-callgraph-gaps" target="_blank" rel="noopener noreferrer">Paper, code and data<span class="vh">, opens in a new tab</span></a></div>
       </div>
     </div>
@@ -648,45 +648,45 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
       <div class="calls" id="calls">
         <div class="call head"><code>def checkout(cart, lock):</code></div>
         <div class="call" style="--i:0"><code>    fee = <mark>delivery_fee</mark>(cart)</code><span class="lead"></span><span class="to">delivery_fee<small>named in the code, so both see it</small></span></div>
-        <div class="call miss" style="--i:1"><code>    <mark>with</mark> lock:</code><span class="lead"></span><span class="to">Lock.__enter__<small>special method, never named</small></span></div>
-        <div class="call miss" style="--i:2"><code>        rows = sorted(cart, <mark>key=by_price</mark>)</code><span class="lead"></span><span class="to">by_price<small>called by the library, not by you</small></span></div>
-        <div class="call miss" style="--i:3"><code>        total = cart <mark>+</mark> fee</code><span class="lead"></span><span class="to">Cart.__add__<small>special method, never named</small></span></div>
-        <div class="call miss" style="--i:4"><code>        receipt.<mark>save</mark>()</code><span class="lead"></span><span class="to">Receipt.save<small>Order has a save too</small></span></div>
+        <div class="call miss" style="--i:1"><code>    <mark>with</mark> lock:</code><span class="lead"></span><span class="to">Lock.__enter__<small>runs when you write “with”</small></span></div>
+        <div class="call miss" style="--i:2"><code>        rows = sorted(cart, <mark>key=by_price</mark>)</code><span class="lead"></span><span class="to">by_price<small>sorted calls it, not your code</small></span></div>
+        <div class="call miss" style="--i:3"><code>        total = cart <mark>+</mark> fee</code><span class="lead"></span><span class="to">Cart.__add__<small>runs when you write “+”</small></span></div>
+        <div class="call miss" style="--i:4"><code>        receipt.<mark>save</mark>()</code><span class="lead"></span><span class="to">Receipt.save<small>Order also has a save</small></span></div>
       </div>
-      <figcaption id="c7">Fig. 7. An example written for this page, showing the kinds of call the study found missing.</figcaption>
+      <figcaption id="c7">Fig. 7. A made-up example. Red marks the kinds of call the tools missed.</figcaption>
     </figure>
   </article>
 
   <div class="wrap gap">
-    <h3 class="big">Smaller and unfinished</h3>
+    <h3 class="big">Smaller projects</h3>
     <ul class="rows">
       <li><h3><a href="https://github.com/sankalp-happy/subhi" target="_blank" rel="noopener noreferrer">Subhi<span class="vh">, repository, opens in a new tab</span></a></h3>
-        <p>Joins a Google Meet call as its own participant and answers questions about a codebase out loud. Joining, hearing and being heard work in a real call. Answering has only worked in a simulated one so far.</p><p class="with">Python, Swift. In progress</p></li>
+        <p>Joins a Google Meet call like any other guest and answers questions about your code out loud. Joining, listening and speaking work in a real call. Answering has only worked in a simulated call so far.</p><p class="with">Python, Swift. In progress</p></li>
       <li><h3>Red Agent</h3>
-        <p>Runs a security scan as a tracked job, scores what it finds by severity, and keeps each exploit check in its own module.</p><p class="with">FastAPI, Redis, AWS</p></li>
+        <p>Runs security scans and shows how each one is going. It scores every problem it finds by how serious it is.</p><p class="with">FastAPI, Redis, AWS</p></li>
       <li><h3>Hybrid semantic search</h3>
-        <p>Dense and sparse retrieval over a PDF corpus, because dense finds meaning and sparse finds proper nouns and product codes.</p><p class="with">FAISS, TF-IDF</p></li>
+        <p>Searches a set of PDFs in two ways at once. One looks for meaning. The other looks for exact names and product codes.</p><p class="with">FAISS, TF-IDF</p></li>
       <li><h3>Dropout, from scratch</h3>
-        <p>Forward pass, backward pass and dropout written from the paper to reproduce its figure.</p><p class="with">NumPy only</p></li>
+        <p>Dropout helps a neural network avoid memorising its training data. I wrote the network by hand to recreate a figure from the research paper.</p><p class="with">NumPy only</p></li>
     </ul>
   </div>
 </section>
 
 <!-- ============ RECORD ============ -->
 <section class="wrap gap" id="ledger" tabindex="-1" aria-labelledby="h-ledger">
-  <h2 class="big" id="h-ledger">Record</h2>
+  <h2 class="big" id="h-ledger">Awards and study</h2>
   <div class="ledger">
     <div>
       <h3>Competitions and leadership</h3>
       <dl>
-        <dt>Four hackathon wins</dt><dd>First at state level, runner-up in 48 hours, third at zonals. Two national AI ideathon titles besides.</dd>
+        <dt>Four hackathon wins</dt><dd>First place at state level, runner-up in a 48-hour event and third in a zonal round. Also two national AI ideathon titles.</dd>
         <dt>Overall champions, XActitude Techfest</dt><dd>Gold in tech quiz and CTF, silver in SQL, third in code relay and prompt engineering.</dd>
         <dt>Event head, Tech Habba 2024</dt><dd>A three-day festival for the whole institute.</dd>
-        <dt>Vice president, The Big O tech club</dt><dd>Since 2023. A two-day techfest with 500+ participants, and mentoring for junior developers.</dd>
+        <dt>Vice president, The Big O tech club</dt><dd>Since 2023. A two-day tech festival with 500+ participants, and mentoring for junior developers.</dd>
       </dl>
     </div>
     <div>
-      <h3>Education and study</h3>
+      <h3>Education</h3>
       <dl>
         <dt>BE, Artificial Intelligence and Machine Learning</dt><dd>Acharya Institute of Technology, Bengaluru. SGPA 8.7 out of 10, graduating July 2027.</dd>
         <dt>Deep Learning, NPTEL</dt><dd>IIT Ropar, 12 weeks, 84%.</dd>
@@ -702,10 +702,10 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
   <div class="proj">
     <h2 class="big" id="h-limits">Limits</h2>
     <div class="txt">
-      <p>Most of what is on this page is hackathon or coursework scale. The two jobs are not, and neither is SwitchBoard, which has served real traffic.</p>
-      <p><strong>PharmaGuard has not been through clinical validation. Do not read it as if it had.</strong> It shows that the split in <a href="#fig-6">Fig. 6</a> can be built. It is not evidence that the recommendations are safe to act on.</p>
-      <p>The Kapture work is an internship. I work on parts of a system that others built, and the sentiment model is not finished. The railway crawler ran weekly on one small server, and I have described it from memory of a system I no longer have access to.</p>
-      <p>I have not trained anything at scale. The call-graph paper is written and its data is public, but it has not been published. Most of my shipped work sits in the layer around a model, which is routing, retrieval, ingest and evaluation.</p>
+      <p>Most projects on this page were built for hackathons or college. The two jobs are different, and so is SwitchBoard, which has handled real traffic.</p>
+      <p><strong>PharmaGuard has not been clinically tested. Do not use it for medical decisions.</strong> It shows that the AI can be kept away from the decision, as in <a href="#fig-6">Fig. 6</a>. It does not prove that the advice is safe.</p>
+      <p>I am an intern at Kapture. I work on parts of a system that other people built, and the mood model is not finished. The railway crawler ran once a week on one small server. I no longer have access to it, so I wrote about it from memory.</p>
+      <p>I have not trained a large model. The Python study is written and its data is public, but it has not been published. Most of what I have built is the code around an AI model. That code loads the data, finds the right information, sends each request to the right place and tests the answers.</p>
     </div>
   </div>
 </section>
@@ -846,12 +846,12 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
   var W = 0, H = 0, px1 = 1, c1, strands = [], bands = [], jobs = [], tags = [], tip, L = 0, base = 0, xOf, sweep = still ? 1 : 0;
   var LAST = Math.round((Date.parse(DATA.to) - Date.parse('2023-07-01')) / 864e5);
   var SHADE = [.42, .5, .68, 1, .85], SHARE = [26, 14, 22, 38, 20], RUN = 256, PTS = 301, STEP = 3;
-  var STAGES = ['Dial', 'Talk', 'Answer', 'Outcome', 'Mood'], path = [].slice.call($('path').children);
+  var STAGES = ['Dial', 'Talk', 'Think', 'Result', 'Mood'], path = [].slice.call($('path').children);
 
   function tag(cls, html) { var e = document.createElement('span'); e.className = 'tag ' + cls; e.innerHTML = html; e.setAttribute('aria-hidden', 'true'); sky.appendChild(e); return e; }
-  var FIELD = ['Web and apps', 'Coursework', 'Machine learning', 'LLM systems', 'Research'];
+  var FIELD = ['Building websites', 'Learning the basics', 'Teaching machines', 'Putting AI to work', 'Finding blind spots'];
   FIELD.forEach(function (f) { tags.push(tag('', f)); });
-  var NAMES = { switchboard: 'SwitchBoard', Srujana_hackathon2026_KabTak: 'Kab Tak?', Rift2k26: 'PharmaGuard', MedAssist: 'MediAssist AI', subhi: 'Subhi', 'python-callgraph-gaps': 'Call graph study', 'traceweave-harness': 'Call graph study', pdf_project: 'Hybrid semantic search', Neural_Network: 'Dropout, from scratch', portfolio: 'This website' };
+  var NAMES = { switchboard: 'SwitchBoard', Srujana_hackathon2026_KabTak: 'Kab Tak?', Rift2k26: 'PharmaGuard', MedAssist: 'MediAssist AI', subhi: 'Subhi', 'python-callgraph-gaps': 'Hidden calls in Python', 'traceweave-harness': 'Hidden calls in Python', pdf_project: 'Hybrid semantic search', Neural_Network: 'Dropout, from scratch', portfolio: 'This website' };
   var JOBS = [['Southern Railway', '2026-03-01', '2026-06-30'], ['Kapture CX', '2026-06-01', null]];
   JOBS.forEach(function (j) { j.tag = tag('', j[0]); });
   var years = [2024, 2025, 2026].map(function (y) { return [tag('axis num', y), Math.round((Date.parse(y + '-01-01') - Date.parse('2023-07-01')) / 864e5)]; }).concat([[tag('axis', 'Today'), LAST]]);
@@ -1224,10 +1224,10 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
     var t = +thr.value, hit = .9144 >= t, s = t.toFixed(3).replace(/0$/, '');
     cache.style.setProperty('--t', (t - .85) / .15);
     reqs[2].setAttribute('data-hit', hit ? 1 : 0);
-    $('v3').textContent = hit ? 'From cache' : 'New LLM call';
-    $('thrsay').textContent = 'At ' + s + (t === .9 ? ', the shipped setting,' : '') + (hit
-      ? ' the rephrasing comes back from cache and no LLM is called.'
-      : ' the rephrasing counts as a new question and goes to a provider.');
+    $('v3').textContent = hit ? 'Saved answer' : 'New AI call';
+    $('thrsay').textContent = 'At ' + s + (t === .9 ? ', the setting SwitchBoard uses,' : '') + (hit
+      ? ' the reworded question gets the saved answer and no AI is called.'
+      : ' the reworded question counts as new and goes to an AI provider.');
     thr.setAttribute('aria-valuetext', s);
   }
   thr.addEventListener('input', gate); gate();

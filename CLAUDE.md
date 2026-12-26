@@ -11,7 +11,7 @@ node studio/check.mjs           # Fig. 4 engine, Fig. 1 data and the copy rules 
 node studio/commits.mjs         # prints a fresh DATA line for Fig. 1 (needs gh)
 ```
 
-One continuous scroll: opening, Experience, Projects (`#projects`), Record (`#ledger`), Limits,
+One continuous scroll: opening, Experience, Projects (`#projects`), Awards (`#ledger`), Limits,
 Contact. The old ids are kept so existing deep links work. The opening graph is about him,
 not about a project; that was the client's explicit correction, so keep it that way.
 
@@ -49,8 +49,12 @@ wrong or gets missed; do not use it as decoration.
   the Vite + React 19 + Tailwind build, `archived/legacy/` the first single-file
   site, `archived/explore/` three direction studies.
 
-Two hard rules that are easy to break by accident:
+Hard rules that are easy to break by accident:
 
+- Plain words. The client found the old copy hard to understand. Short everyday sentences, one
+  idea each. Explain a technical term where it first appears, or leave it out.
+- The five band names on `Fig. 1` (`FIELD`) set how wide the graph is, so keep them about as
+  short as "Learning the basics".
 - No colons as mid-sentence connectors. A colon before a list or a real example is
   fine; `X: the thing that Y` is not. Removing em-dashes by swapping in colons just
   trades one tell for another, which is exactly how they got here.
