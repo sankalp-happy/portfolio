@@ -57,8 +57,9 @@ Hard rules that are easy to break by accident:
   Result, Tools. Kapture's lines start with a verb and the outcome. Say when a team built it.
 - Each project fits on about one screen. From 1160px (`.show`) its demo sits under the title,
   beside the words. Do not put a demo back below the text there, or pin one while it plays.
-- The five band names on `Fig. 1` (`FIELD`) set how wide the graph is, so keep them about as
-  short as "Learning the basics".
+- The five band names on `Fig. 1` (`FIELD`) are Build, Learn, Train, Ship, Research. The client
+  chose them after finding subject names dull and phrases too descriptive. They also set how
+  wide the graph is.
 - No colons as mid-sentence connectors. A colon before a list or a real example is
   fine; `X: the thing that Y` is not. Removing em-dashes by swapping in colons just
   trades one tell for another, which is exactly how they got here.

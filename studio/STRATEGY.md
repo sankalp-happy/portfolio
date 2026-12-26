@@ -1284,3 +1284,9 @@ The client found each project two screens long with an empty half under every ti
   while they played. Now every demo plays as it comes into view and is finished by the time the
   title reaches the top. PharmaGuard's AI goes down as the reader moves on.
 - At 1440x900 the projects went from 2.9, 1.5, 2.8 and 1.5 screens to about 1 each.
+
+## Revision 26: One word per band
+
+- **The bands of Fig. 1 are Build, Learn, Train, Ship, Research**, picked by the client from five
+  sets. This replaces the phrases of Revision 23, which were too descriptive. The shorter words
+  also let the graph run wider.
