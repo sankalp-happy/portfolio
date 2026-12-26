@@ -1273,3 +1273,14 @@ The client liked the page and could not follow the wording.
 - **Contact** says where the client is based and when they graduate.
 - **Open:** the Kapture speed numbers are still off the page, and what the client is looking
   for (role, start date) is not stated because they have not said.
+
+## Revision 25: One screen per project
+
+The client found each project two screens long with an empty half under every title.
+
+- **The demo sits under the title**, smaller, with What, Why, How, Result beside it. This starts
+  at 1160px. Below that the title, the words and the demo stack.
+- **Nothing is pinned in Projects any more.** Kab Tak? and PharmaGuard used to hold the page
+  while they played. Now every demo plays as it comes into view and is finished by the time the
+  title reaches the top. PharmaGuard's AI goes down as the reader moves on.
+- At 1440x900 the projects went from 2.9, 1.5, 2.8 and 1.5 screens to about 1 each.

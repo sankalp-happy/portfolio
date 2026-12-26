@@ -55,6 +55,8 @@ Hard rules that are easy to break by accident:
   idea each. Explain a technical term where it first appears, or leave it out.
 - Every project, and the railway job, is a `dl.brief` with the same rows, What, Why, How,
   Result, Tools. Kapture's lines start with a verb and the outcome. Say when a team built it.
+- Each project fits on about one screen. From 1160px (`.show`) its demo sits under the title,
+  beside the words. Do not put a demo back below the text there, or pin one while it plays.
 - The five band names on `Fig. 1` (`FIELD`) set how wide the graph is, so keep them about as
   short as "Learning the basics".
 - No colons as mid-sentence connectors. A colon before a list or a real example is
