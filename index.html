@@ -156,9 +156,9 @@ html:not(.js) .open figure{display:none}
   .intro{font-size:1.0625rem;max-width:none}
   .sky{z-index:1;pointer-events:none}
   .sky .tag{font-size:.8125rem}
-  .kap .pin{width:auto;padding-top:calc(50svh + 8px);}
+  .kap .pin{width:auto;padding-block:56px 0}
   .kap .pin::before{display:none}
-  .move .kap{min-height:0;padding-bottom:14svh}
+  .move .kap{min-height:0}
   .move .kap .pin{position:static}
 }
 
@@ -194,7 +194,6 @@ html:not(.js) .open figure{display:none}
 html:not(.js) .fan .stage,html:not(.js) .desk{display:none}
 html:not(.js) .no-js-note{display:block}
 html:not(.js) .seg,html:not(.js) .ground{display:none}
-@media (max-width:859px){.desk{grid-template-columns:1fr 1fr;gap:18px 20px}.desk>div:first-child{grid-column:1/-1}}
 
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:36px;background:none;cursor:grab;display:block;margin:0}
 input[type=range]:active{cursor:grabbing}
@@ -224,7 +223,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .fig{margin-top:clamp(40px,5vw,72px)}
 .fig figcaption{margin-top:26px}
 .proj figure{grid-column:1/-1;margin-top:clamp(28px,4vw,56px);min-width:0}
-@media (max-width:859px){.proj h2,.proj h3,.proj .txt{grid-column:1/-1}.stage{margin-inline:calc(-1*var(--pad))}}
+@media (max-width:859px){.proj h2,.proj h3,.proj .txt{grid-column:1/-1}}
 /* Wide enough for both: the demo sits under the title, beside the words. */
 @media (min-width:1160px){
   .show{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;column-gap:clamp(48px,5.5vw,96px);row-gap:clamp(24px,2.6vw,40px)}
@@ -258,7 +257,6 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .seg label{position:relative;cursor:pointer}
 .seg span{display:flex;align-items:center;min-height:38px;padding:0 15px;border-radius:1px;font-weight:500;line-height:1.15;color:var(--ink-2);transition:background-color .2s,color .2s}
 .seg input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
-@media (max-width:859px){.seg span{padding:0 11px;font-size:.9375rem}}
 .seg input:checked+span{background:var(--ink);color:var(--ground)}
 .seg input:focus-visible+span{outline:2px solid var(--red);outline-offset:5px}
 
@@ -279,11 +277,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .lede{color:var(--ink);font-size:1.3125rem;line-height:1.4;letter-spacing:-.008em}
 .when{color:var(--ink-3)}
 @media (max-width:859px){
-  .rail .txt,.rail figure{grid-column:1/-1}
-  .weeks{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .weeks b{grid-column:1/-1}.weeks .ln{grid-column:1/-1;height:48px;margin-bottom:12px}
-  .weeks .w0{display:none}
-  .weeks code{font-size:.6875rem}
+  .rail .txt{grid-column:1/-1}
 }
 
 /* ---------- Fig. 5, the cache threshold ---------- */
@@ -313,18 +307,6 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .scale span{position:absolute;transform:translateX(-50%)}
 .dial label{display:block;font-weight:500;margin-top:8px}
 .verdict{opacity:calc((var(--w,1) - .8)*5)}
-@media (max-width:859px){
-  .cache{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
-  .ask{padding-block:22px 8px}
-  .verdict{grid-column:2;text-align:right;font-size:.9375rem;align-self:end;padding-bottom:10px}
-  .verdict small{font-size:.875rem}
-  .req>*{grid-row:calc(var(--i)*2 + 1)}
-  .req>.track{grid-row:calc(var(--i)*2 + 2)}
-  .track,.dial{grid-column:1/-1}
-  .gate{display:none}
-  .track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc(var(--t)*100%);border-left:1.5px dashed var(--ink)}
-  .dial{grid-row:7;margin-top:10px}
-}
 
 /* PharmaGuard slides over the section before it like a sheet. */
 .under{padding-bottom:var(--gap)}
@@ -360,23 +342,6 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .down .zone{background:transparent}
 .down .llm,.down .lost{color:var(--ink-3)}
 .down .o9{opacity:.35}
-@media (max-width:859px){
-  .flow{grid-template-columns:1fr}
-  .flow>*{grid-column:1!important;grid-row:auto!important}
-  .side{padding-block:0 18px}
-  .wire,.wire.v{width:1.5px;height:40px;margin:14px 0 12px 10px}
-  .wire::before{right:-4px;top:auto;bottom:-1px;border:0;border-top:8px solid var(--ink-3);border-inline:4.75px solid transparent}
-  .wire::after{transform:scaleY(var(--w,1))}
-  .wire b{transform:translateY(calc((var(--w,1) - 1)*100%))}
-  .wire b::after{right:auto;left:-5.25px;top:auto;bottom:-6px}
-  .gets{min-height:0;padding-bottom:28px}
-  .flow .o9b{min-height:170px}
-  .flow .wire.cross{display:none}
-  .flow .o2{grid-row:2!important}.flow .o3{grid-row:3!important}.flow .o4{grid-row:4!important}
-  .flow .o5{grid-row:5!important}.flow .o6{grid-row:6!important}
-  .flow .o7{grid-row:7!important;padding-top:24px}.flow .o8{grid-row:8!important}.flow .o9{grid-row:9!important}.flow .o9b{grid-row:10!important}
-  .zone{grid-row:7/11!important;margin-inline:calc(-1*var(--pad));border-left:0;border-top:2px solid var(--red)}
-}
 
 /* ---------- Fig. 7, the calls nobody names ---------- */
 .calls{margin-top:28px;font-family:var(--mono);font-size:clamp(.8125rem,1.42vw,1.3125rem);line-height:1.4}
@@ -392,11 +357,6 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .static .miss .lead{visibility:hidden}
 .static .miss .to{opacity:0;visibility:hidden}
 .static .miss mark{border-color:transparent}
-@media (max-width:859px){
-  .call{grid-template-columns:7em minmax(0,1fr);column-gap:10px;row-gap:4px;padding-block:10px;min-height:0}
-  .call .lead{margin-left:4.9em;align-self:start;margin-top:.65em}
-  .call code{grid-column:1/-1;white-space:pre-wrap}
-}
 
 /* ---------- the rest ---------- */
 .rows>li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:6px;padding-block:22px;border-top:1px solid var(--rule)}
@@ -426,6 +386,17 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 @media (max-width:859px){
   .rows h3,.rows p,.rows .with,.ledger>div{grid-column:1/-1}
   .foot span{margin-left:0;flex-basis:100%}
+}
+
+/* On a phone the words stand alone. The client found the diagrams cramped there, so only the
+   opening graph and the photograph stay. The graph scrolls away instead of turning into Fig. 2. */
+@media (max-width:859px){
+  .sky{position:relative;top:0}
+  .rail figure,.proj figure,.kap .cap,.demo{display:none}
+  .path{font-size:1em;gap:.85em}
+  .path li{grid-template-columns:4.4rem 1fr;column-gap:16px}
+  .path .on h4{color:var(--ink-3);text-decoration:none}
+  .move .under{position:static}
 }
 
 /* ---------- motion ----------
@@ -573,7 +544,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
           <dt>What</dt><dd>A WhatsApp assistant that warns small shop owners before they run out of cash.</dd>
           <dt>Why</dt><dd>When customers pay late, an owner can run short without seeing it coming. The name is Hindi for “until when?”, the question they ask about a late payment.</dd>
           <dt>How</dt><dd>It learns how late each customer usually pays from their past and open bills, then plays out the next 90 days 1,000 times. The AI only reads the question. The simulation makes every number.</dd>
-          <dt>Result</dt><dd>Runner-up at Srujana Tech Fest 2026. Our team built it in 48 hours, with voice notes in Hindi and Marathi. Try it below by making the biggest customer pay later.</dd>
+          <dt>Result</dt><dd>Runner-up at Srujana Tech Fest 2026. Our team built it in 48 hours, with voice notes in Hindi and Marathi.<span class="demo"> Try it below by making the biggest customer pay later.</span></dd>
           <dt>Tools</dt><dd>Python, FastAPI, NumPy, Docker</dd>
         </dl>
         <div class="links"><a href="https://github.com/sankalp-happy/Srujana_hackathon2026_KabTak" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="vh">, opens in a new tab</span></a></div>
@@ -760,7 +731,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <h2 class="big" id="h-limits">Limits</h2>
     <div class="txt">
       <p>Most projects on this page were built for hackathons or college. The two jobs are different, and so is SwitchBoard, which has handled real traffic.</p>
-      <p><strong>PharmaGuard has not been clinically tested. Do not use it for medical decisions.</strong> It shows that the AI can be kept away from the decision, as in <a href="#fig-6">Fig. 6</a>. It does not prove that the advice is safe.</p>
+      <p><strong>PharmaGuard has not been clinically tested. Do not use it for medical decisions.</strong> It shows that the AI can be kept away from the decision<span class="demo">, as in <a href="#fig-6">Fig. 6</a></span>. It does not prove that the advice is safe.</p>
       <p>I am an intern at Kapture. I work on parts of a system that other people built, and the mood model is not finished. The railway crawler ran once a week on one small server. I no longer have access to it, so I wrote about it from memory.</p>
       <p>I have not trained a large model. The Python study is written and its data is public, but it has not been published. Most of what I have built is the code around an AI model. That code loads the data, finds the right information, sends each request to the right place and tests the answers.</p>
     </div>
@@ -933,7 +904,7 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
 
     // The stream runs along the bottom under the words, then has the whole height once it is past them.
     var acts = document.querySelector('.acts'), under = acts.offsetTop + acts.offsetHeight, jobsH = narrow ? 52 : 74, floor = base - jobsH;
-    var top = narrow ? under + 16 : 26, gap = narrow ? 3 : 5, thread = narrow ? 1.5 : 2.5;
+    var top = narrow ? under + 28 : 26, gap = narrow ? 3 : 5, thread = narrow ? 1.5 : 2.5;
     var mid1 = (top + floor) / 2, mid0 = mid1;
     var most = 0;
     for (i = 0; i < DAYS; i++) { var s = 0; for (f = 0; f < 5; f++) s += rate[f][i]; most = Math.max(most, s); }
@@ -990,9 +961,8 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
   // Fig. 2's layout. The same lines, now calls, running left to right through five stages.
   var box = {};
   function rows() {
-    var half = (vh - BAR) * .5, x0 = narrow ? L : W * .5 + 12;
-    var top = narrow ? 50 : H * .2, bot = narrow ? half - 22 : H * .8, tall = Math.min((bot - top) / 2, 230);
-    box = { x0: x0, w: W - L - x0, mid: (top + bot) / 2, tall: tall, strip: narrow ? half : 0 };
+    var x0 = W * .5 + 12, top = H * .2, bot = H * .8, tall = Math.min((bot - top) / 2, 230);
+    box = { x0: x0, w: W - L - x0, mid: (top + bot) / 2, tall: tall };
     // Text taller than the window sticks by its bottom edge, so all of it can be read.
     var pin = kap.querySelector('.pin');
     pin.style.setProperty('--stick', Math.min(BAR, vh - pin.offsetHeight) + 'px');
@@ -1027,7 +997,6 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
     if (M) stages(Q);
     var dial = turn(Q, 0), mood = turn(Q, 4);
     c.clearRect(0, 0, W, H);
-    if (box.strip && M > .97) { c.fillStyle = col.ground; c.fillRect(0, 0, W, box.strip); }
     var head = L + (W - L) * Math.max(sweep, part(M, 0, .12));  // leaving early finishes the drawing
     c.lineJoin = 'round'; c.lineCap = 'butt';
     // Each band has one ink, thinner where it is narrow. It evens out as the lines leave.
@@ -1072,10 +1041,10 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
     // The names of the stages, and the score each call ends on.
     var shown = part(M, .86, 1), at = Math.min(4, Math.floor(Q / .19));
     if (shown) {
-      c.font = '500 ' + (narrow ? Math.min(12.5, box.w * .039) : 15) + 'px ' + getComputedStyle(root).getPropertyValue('--sans'); c.textBaseline = 'alphabetic';
+      c.font = '500 15px ' + getComputedStyle(root).getPropertyValue('--sans'); c.textBaseline = 'alphabetic';
       STAGES.forEach(function (n, k) {
         c.globalAlpha = shown; c.fillStyle = k <= at ? col.ink : col.rule;
-        c.fillText(n, box.x0 + box.w * k / 5, narrow ? 28 : box.mid - box.tall * 1.12 - 22);
+        c.fillText(n, box.x0 + box.w * k / 5, box.mid - box.tall * 1.12 - 22);
       });
       if (mood) strands.forEach(function (s) {
         if (!s.low || s.spare) return;
@@ -1091,12 +1060,12 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
     years.forEach(function (y) { y[0].style.opacity = (1 - part(M, 0, .22)) * (xOf(y[1]) < head ? 1 : 0); });
     $('c1').style.opacity = 1 - part(M, 0, .1);
   }
-  scene(function () { return part(-(open.getBoundingClientRect().top - BAR) / open.offsetHeight, .04, narrow ? .9 : .74); }, function (p) { M = p; if (p > .05) point(-1); paintLines(); }, 0);
+  scene(function () { return narrow ? 0 : part(-(open.getBoundingClientRect().top - BAR) / open.offsetHeight, .04, .74); }, function (p) { M = p; if (p > .05) point(-1); paintLines(); }, 0);
   scene(held(kap), function (p) { Q = p; if (M > .5) paintLines(); }, 1);
   if (still) {
     // No movement: the opening graph, then a cut to the finished Fig. 2.
     addEventListener('scroll', function () {
-      var m = open.getBoundingClientRect().bottom < vh * .55 ? 1 : 0;
+      var m = !narrow && open.getBoundingClientRect().bottom < vh * .55 ? 1 : 0;
       if (m !== M) { M = m; paintLines(); }
     }, { passive: true });
   }
@@ -1221,7 +1190,7 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
   function set(v) { if (v !== days) { days = v; sim.run(v); if (G) G.fresh = true; say(v); } draw(); }
   function size() {
     var r = stage.getBoundingClientRect();
-    SW = r.width; SH = r.height; x0 = narrow ? L : 0;
+    SW = r.width; SH = r.height; x0 = 0;
     if (gl) { var q = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(SW * q); cv.height = Math.round(SH * q); } else ctx = fit(cv, SW, SH);
     pctx = fit(probe, SW, SH);
     $('zero').style.cssText = 'left:' + x0 + 'px;top:' + Math.round(Y(0)) + 'px';

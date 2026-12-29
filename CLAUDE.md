@@ -57,6 +57,9 @@ Hard rules that are easy to break by accident:
   Result, Tools. Kapture's lines start with a verb and the outcome. Say when a team built it.
 - Each project fits on about one screen. From 1160px (`.show`) its demo sits under the title,
   beside the words. Do not put a demo back below the text there, or pin one while it plays.
+- Below 860px there are no diagrams except `Fig. 1`. The client found them cramped on a phone, so
+  Figs. 2 to 7 are hidden and `Fig. 1` scrolls away. Words that point at a demo go in
+  `<span class="demo">`, which is hidden there too. Do not add phone layouts for the figures.
 - The five band names on `Fig. 1` (`FIELD`) are Build, Learn, Train, Ship, Research. The client
   chose them after finding subject names dull and phrases too descriptive. They also set how
   wide the graph is.

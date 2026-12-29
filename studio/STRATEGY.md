@@ -1290,3 +1290,13 @@ The client found each project two screens long with an empty half under every ti
 - **The bands of Fig. 1 are Build, Learn, Train, Ship, Research**, picked by the client from five
   sets. This replaces the phrases of Revision 23, which were too descriptive. The shorter words
   also let the graph run wider.
+
+## Revision 27: Words only on a phone
+
+The client likes the desktop page and found the phone version bloated by cramped diagrams.
+
+- **Below 860px Figs. 2 to 7 are hidden**, and their phone layouts are deleted. The opening graph and
+  the photograph are the only pictures. The graph no longer turns into Fig. 2 there.
+- **SwitchBoard no longer holds** while PharmaGuard slides over it on a phone.
+- **Kapture's text** is the same size there as every other section.
+- At 390x844 the page went from 18.9 screens to 14.3. Desktop is unchanged.
