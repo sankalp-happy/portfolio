@@ -2,3 +2,47 @@
   # Static single file. No build step, no dependencies to install.
   command = ""
   publish = "."
+
+# Working notes and old versions sit in the repo but are not part of the site.
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/PRODUCT.md"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/TODOS.md"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/studio/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/archived/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/.impeccable/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/.claude/*"
+  to = "/"
+  status = 302
+  force = true
