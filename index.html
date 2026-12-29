@@ -926,6 +926,7 @@ var DATA = {'to':'2026-12-25','repos':[['Active-Newsletter',0],['Newsletter',0],
     W = sky.offsetWidth; H = sky.offsetHeight; c1 = fit(lines, W, H); px1 = W / lines.width;
     L = $('h-top').getBoundingClientRect().left;
     base = h0 - cap.offsetHeight - 16 - 34;
+    tags[0].style.left = tags[0].style.right = '';  // read the margin from the stylesheet, not from the last layout
     var right = W - (narrow ? L : parseFloat(getComputedStyle(tags[0]).right)), wide = Math.max.apply(null, tags.map(function (t) { return t.offsetWidth; }));
     var end = right - wide - 12, now1 = end - (narrow ? 34 : Math.min(120, W * .07));
     xOf = function (day) { return L + (now1 - L) * day / LAST; };
