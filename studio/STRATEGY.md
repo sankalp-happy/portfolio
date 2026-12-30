@@ -1300,3 +1300,10 @@ The client likes the desktop page and found the phone version bloated by cramped
 - **SwitchBoard no longer holds** while PharmaGuard slides over it on a phone.
 - **Kapture's text** is the same size there as every other section.
 - At 390x844 the page went from 18.9 screens to 14.3. Desktop is unchanged.
+
+## Revision 28: The page matches the resume of 30 December 2026
+
+- **Words only.** No drawing, layout or motion changed.
+- **Fig. 6 no longer claims a one-way line.** The code lets the AI add to the recommendation and
+  rebuild misfit data, so the caption names the two links the drawing leaves out.
+- **Weak results are stated plainly.** Kab Tak?'s backtest lost to simple baselines, and the page says so.

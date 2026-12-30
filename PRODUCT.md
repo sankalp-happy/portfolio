@@ -73,7 +73,11 @@ Real, verified from the incumbent site and resume:
   Gemma 4 31B-IT on H200. Recommended vLLM-router over nginx round-robin for
   cache-aware routing; deployed vLLM as a systemd service.
   The benchmark and production numbers are separate measurements and must never be
-  averaged, rounded, or reported as one figure.
+  averaged, rounded, or reported as one figure. They are on the resume and stay off the page.
+  Set up llm-d, which spreads one model's vLLM inference over several machines on Kubernetes.
+  Worked on a state machine that runs calls and chats turn by turn and calls an LLM only to
+  understand the user or to write a free-text reply. He works on parts of a platform other people
+  built, so never say he built all of it.
 - Kapture CX beyond the resume, from the client's own work log and commits, approved for the
   page on 26 December 2026 without client names, volumes or internal product names. The model
   they tuned serves the same calls as the rest of this list.
@@ -89,9 +93,33 @@ Real, verified from the incumbent site and resume:
   only; superseded documents archived rather than deleted.
 - Projects: PharmaGuard, SwitchBoard, MediAssist AI, Red Agent, VaidyaBot, Nirpeksha,
   Hybrid Semantic Search Engine, Groundwater Level Predictor, Neural Network from
-  Scratch.
-- Teams, from the public repos: PharmaGuard was built by four people. Kab Tak? was a team
-  hackathon entry. The call-graph study has five authors including the client.
+  Scratch, Kab Tak?, the call-graph study, Subhi, GPT from Scratch.
+- Teams, from the public repos: PharmaGuard and Kab Tak? were each built by four people. The
+  call-graph study has five authors, and the client is the second.
+- Call-graph study: accepted at ICAIN 2026 (BITS Pilani Dubai), not yet published. Acceptance comes
+  from the client and the resume; the repo does not say it yet. The client built a prototype
+  resolver. On 26 held-out repositories median recall rose from 0.69 to 0.86, with precision 0.82
+  before and 0.81 after (`paper/numbers.tex`, branch `appwrite-deploy`, which is where the page links).
+  Live demo: https://unused-checker.appwrite.network
+- Kab Tak?: the simulation makes every number. The AI turns the question into a scenario and words
+  the answer. The code drops any sentence with a number the engine did not produce, checking digits
+  only, not numbers spelled as words. Backtest on IBM's public sample of 2,466 invoices, 80 weeks:
+  the 80% band held the actual cash about 62% of the time, and simple baselines 72 to 78%. The
+  baselines did better, and the page must say so. The sample may itself be synthetic.
+- SwitchBoard, from `origin/main` at 767691d: Groq, Google and Anthropic are built in. Any
+  OpenAI-compatible provider can be added by name and URL while it runs. It supports streaming and
+  tool calls. It switches keys within one provider only. Moving to another provider is not built.
+- PharmaGuard, from the code: fixed rules (`risk_engine.py`) set the risk and the main
+  recommendation. The AI does reach the result in three ways. Its text is stored inside the clinical
+  recommendation as `cpic_update`. If the rule output does not fit the schema, it can rebuild
+  sections, including the risk assessment (`main.py` and `generate_result_app.py`). If the rules have
+  no recommendation, the frontend shows the AI's text in its place. Never say the AI cannot change
+  the advice, or that nothing comes back from it.
+- GPT from scratch: a small character-level transformer in PyTorch, following Karpathy's nanoGPT,
+  trained on Shakespeare. The resume has loss numbers. The repo does not show them, so the page
+  leaves them out.
+- Skills: XGBoost, TensorFlow and NLTK are off the page. AWS is off the skills table, because no public
+  repo uses it. LangChain stays because `Vaidya` imports `langchain_core`.
 - PharmaGuard hosting is unclear. The resume says AWS and the repo README says Azure, so the
   page names neither.
 - Competition results: 7 wins total, including 1st place state level (VaidyaBot),
@@ -110,8 +138,8 @@ Real, verified from the incumbent site and resume:
   repository a field by hand. They draw Fig. 1. Counts are not printed on the page.
 
 Absent and not to be invented: revenue, user counts, press, funding, team size, any
-metric for a system other than the two throughput figures and the SwitchBoard cache
-measurements recorded above. Employment history, client names, and production traffic
+metric for a system other than the two throughput figures, the SwitchBoard cache
+measurements, the Kab Tak? backtest and the call-graph prototype's recall recorded above. Employment history, client names, and production traffic
 numbers used to be on this list and are not any more, but only in the exact form
 above: two employers, two dated engagements, four numbers.
 

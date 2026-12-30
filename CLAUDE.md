@@ -20,7 +20,8 @@ not about a project; that was the client's explicit correction, so keep it that 
   Kapture's calls, passing through the five parts of the job (`stages`). Both are drawn by the
   same lines on one canvas (`#sky`). No client names, volumes or internal names there.
 - `Fig. 3` the railway's address and ETag. `Fig. 4` a cut-down Kab Tak? engine (`makeSim`)
-  that really runs. `Fig. 5` SwitchBoard's threshold. `Fig. 6` PharmaGuard's one-way line.
+  that really runs. `Fig. 5` SwitchBoard's threshold. `Fig. 6` PharmaGuard's rules and its AI.
+  The AI can reach the result (see `PRODUCT.md`), so never call that line one-way.
   `Fig. 7` calls that static analysis misses.
 - Projects opens with a full-width band in the opposite ground (`.slats`, `.chap`), which scroll
   closes up from hairlines. It is the break between the jobs and the projects.

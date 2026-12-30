@@ -313,9 +313,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 .cap{color:var(--ink-3);font-size:.9375rem;line-height:1.45}
 .move .under{position:sticky;top:var(--stick,0)}
 .sheet{position:relative;z-index:1}
-/* ---------- Fig. 6, the one-way line ----------
+/* ---------- Fig. 6, the rules and the AI ----------
    The boundary is a change of ground, not a drawn box. Everything right of it can go
-   dark without touching anything on the left, which is the claim. */
+   dark and the rules on the left still give their answer. */
 .flow{display:grid;grid-template-columns:minmax(0,3fr) minmax(40px,1.6fr) minmax(0,4fr) minmax(50px,1.2fr) minmax(56px,1.3fr) minmax(0,4.4fr);align-items:start;margin-top:32px;position:relative;isolation:isolate}
 .zone{grid-column:5/-1;grid-row:1/6;align-self:stretch;z-index:-1;margin-right:calc(-1*max(var(--pad),(100vw - 1560px)/2 + var(--pad)));background:var(--raise);border-left:2px solid var(--red);transition:background-color .5s}
 .side{color:var(--ink-3);padding-block:28px clamp(28px,4vw,56px)}
@@ -476,7 +476,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <ol class="path" id="path">
       <li><h4>Dial</h4><p>Built an API that changes the call retry rules while the system is running, instead of editing a file and rebuilding the app.</p></li>
       <li><h4>Talk</h4><p>Rewrote parts of the agent’s instructions in Hindi and English, including how it repeats back what the customer agreed to.</p></li>
-      <li><h4>Think</h4><p>Helped the same machine handle more requests by tuning vLLM, the software that runs the 31B AI model. Put the instructions that every request repeats first, so the model reads them once. Also tested GPTQ and AWQ, two ways to shrink the model, on H200 GPUs.</p></li>
+      <li><h4>Think</h4><p>Helped the same machine handle more requests by tuning vLLM, the software that runs the 31B AI model. Put the instructions that every request repeats first, so the model reads them once. Set up llm-d, which spreads one AI model’s work across several machines on Kubernetes. Tested GPTQ and AWQ, two ways to shrink the model, on H200 GPUs. Worked on a state machine, a fixed set of steps that runs calls and chats turn by turn. It uses an AI only to understand the user or to write a free-text reply.</p></li>
       <li><h4>Result</h4><p>Reviewed the code that reads each call’s transcript and records how it ended, and reported on the results.</p></li>
       <li><h4>Mood</h4><p>Taking over the service that scores how the customer felt, to replace an outside AI model with a small one trained in house. In progress.</p></li>
     </ol>
@@ -514,12 +514,12 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
 <section class="wrap gap" id="skills" tabindex="-1" aria-labelledby="h-skills">
   <h2 class="big" id="h-skills">Skills</h2>
   <ul class="rows">
-    <li><h3>Running AI models</h3><p>vLLM, prompt caching, GPTQ and AWQ, speed testing on GPUs</p><p class="with">See Kapture CX</p></li>
+    <li><h3>Running AI models</h3><p>vLLM, llm-d, prompt caching, GPTQ and AWQ, speed testing on GPUs</p><p class="with">See Kapture CX</p></li>
     <li><h3>Building with LLMs</h3><p>RAG, vector databases, LangChain, OpenAI and Gemini APIs</p><p class="with">See SwitchBoard, Hybrid search</p></li>
-    <li><h3>Machine learning</h3><p>PyTorch, TensorFlow, Scikit-learn, XGBoost, NLTK, NumPy, Pandas</p><p class="with">See Kab Tak?, Dropout from scratch</p></li>
+    <li><h3>Machine learning</h3><p>PyTorch, Scikit-learn, NumPy, Pandas</p><p class="with">See Kab Tak?, GPT from scratch</p></li>
     <li><h3>Backend and data</h3><p>Python, FastAPI, Node.js, Express.js, SQL, MongoDB, Redis</p><p class="with">See SwitchBoard, PharmaGuard</p></li>
     <li><h3>Web</h3><p>JavaScript, React, HTML, CSS</p><p class="with">See PharmaGuard</p></li>
-    <li><h3>Cloud and tools</h3><p>AWS, Docker, CI/CD, Git</p><p class="with">See SwitchBoard, Red Agent</p></li>
+    <li><h3>Cloud and tools</h3><p>Kubernetes, Docker, CI/CD, Git</p><p class="with">See Kapture CX, SwitchBoard</p></li>
   </ul>
 </section>
 
@@ -530,8 +530,8 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <h2 id="h-projects">Projects</h2>
     <ul>
       <li><a href="#kabtak"><b>Kab Tak?</b><span>Warns small shops before cash runs out</span></a></li>
-      <li><a href="#switchboard"><b>SwitchBoard</b><span>One address for three AI providers</span></a></li>
-      <li><a href="#pharmaguard"><b>PharmaGuard</b><span>Medicine advice the AI cannot change</span></a></li>
+      <li><a href="#switchboard"><b>SwitchBoard</b><span>One address for many AI providers</span></a></li>
+      <li><a href="#pharmaguard"><b>PharmaGuard</b><span>Medicine advice from fixed rules, explained by AI</span></a></li>
       <li><a href="#callgraphs"><b>Hidden calls in Python</b><span>A study of what code tools miss</span></a></li>
     </ul>
   </div></div>
@@ -543,8 +543,8 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
         <dl class="brief">
           <dt>What</dt><dd>A WhatsApp assistant that warns small shop owners before they run out of cash.</dd>
           <dt>Why</dt><dd>When customers pay late, an owner can run short without seeing it coming. The name is Hindi for “until when?”, the question they ask about a late payment.</dd>
-          <dt>How</dt><dd>It learns how late each customer usually pays from their past and open bills, then plays out the next 90 days 1,000 times. The AI only reads the question. The simulation makes every number.</dd>
-          <dt>Result</dt><dd>Runner-up at Srujana Tech Fest 2026. Our team built it in 48 hours, with voice notes in Hindi and Marathi.<span class="demo"> Try it below by making the biggest customer pay later.</span></dd>
+          <dt>How</dt><dd>It learns how late each customer usually pays from their past and open bills, then plays out the next 90 days 1,000 times. The simulation makes every number. The AI reads the question and words the answer, and the code checks the digits in it.</dd>
+          <dt>Result</dt><dd>Runner-up at Srujana Tech Fest 2026. Our team built it in 48 hours, with voice notes in Hindi and Marathi. We tested it on 2,466 public IBM invoices over 80 weeks. Its 80% range should hold the real cash 80% of the time, but held it about 62%. Simple baseline methods did better, at 72 to 78%.<span class="demo"> Try it below by making the biggest customer pay later.</span></dd>
           <dt>Tools</dt><dd>Python, FastAPI, NumPy, Docker</dd>
         </dl>
         <div class="links"><a href="https://github.com/sankalp-happy/Srujana_hackathon2026_KabTak" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="vh">, opens in a new tab</span></a></div>
@@ -576,9 +576,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
       <h3 class="big">SwitchBoard</h3>
       <div class="txt">
         <dl class="brief">
-          <dt>What</dt><dd>One address that lets an app use three AI providers, Groq, Google and Anthropic.</dd>
+          <dt>What</dt><dd>One address that lets an app use many AI providers. Groq, Google and Anthropic are built in.</dd>
           <dt>Why</dt><dd>Providers limit how much each API key can be used, and paying an AI to answer the same question twice is a waste.</dd>
-          <dt>How</dt><dd>Apps call it the same way they call OpenAI. When a key reaches its limit, it moves to the next key for that provider. It saves answers and reuses them for similar questions.</dd>
+          <dt>How</dt><dd>Apps call it the same way they call OpenAI, including streaming and tool calls. Any provider that works like OpenAI can be added by name and URL while it is running. When a key reaches its limit, it moves to the next key for that provider. It saves answers and reuses them for similar questions.</dd>
           <dt>Result</dt><dd>Live, open source, and it has handled real traffic. A reworded question can be answered without calling an AI. Moving to another provider when one fails is not built yet.</dd>
           <dt>Tools</dt><dd>Python, FastAPI, Redis, Docker, Prometheus, Grafana</dd>
         </dl>
@@ -619,9 +619,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
       <div class="txt">
         <dl class="brief">
           <dt>What</dt><dd>A web app that reads a patient’s genetic file and gives doctors advice on prescribing.</dd>
-          <dt>Why</dt><dd>Genes can change how a medicine works for a person. An AI can be wrong, so it should not make that decision.</dd>
-          <dt>How</dt><dd>Fixed rules, based on the CPIC medical guidelines, make every decision. The AI only writes the explanation, after the decision is final.</dd>
-          <dt>Result</dt><dd>Built by a team of four and live online. If the AI fails, the doctor still gets the same recommendation. It has not been clinically tested.</dd>
+          <dt>Why</dt><dd>Genes can change how a medicine works for a person. An AI can be wrong, so we wanted fixed rules to make that decision.</dd>
+          <dt>How</dt><dd>Fixed rules, based on the CPIC medical guidelines, set the risk and the main recommendation. The AI then writes an explanation, which is also added to the recommendation as a note. If the results do not fit the expected format, the AI can rebuild parts of them, including the risk.</dd>
+          <dt>Result</dt><dd>Built by a team of four and live online. If the AI fails while writing, the doctor still gets what the rules said. It has not been clinically tested.</dd>
           <dt>Tools</dt><dd>Python, FastAPI, React, PharmCAT, Llama 3.3, Docker</dd>
         </dl>
         <div class="links"><a href="https://pharmaguard-tbo.netlify.app" target="_blank" rel="noopener noreferrer">Live site<span class="vh">, opens in a new tab</span></a></div>
@@ -639,16 +639,16 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
         <div class="wire o3" style="grid-area:2/2" aria-hidden="true"><b></b></div>
         <div class="node o4" style="grid-area:2/3">Risk engine<small>Fixed rules from PharmCAT and CPIC. No AI inside</small></div>
         <div class="wire cross" style="grid-area:2/4/3/6" aria-hidden="true"><b></b></div>
-        <div class="node llm o8" style="grid-area:2/6">Llama 3.3<small>The AI. It gets a decision that is already final</small></div>
+        <div class="node llm o8" style="grid-area:2/6">Llama 3.3<small>The AI. It writes after the rules have run</small></div>
         <div class="wire v o5" style="grid-area:3/3" aria-hidden="true"><b></b></div>
         <div class="wire v o9" style="grid-area:3/6" aria-hidden="true"><b></b></div>
-        <div class="gets o6" style="grid-area:4/3">Recommendation<small>The doctor gets this either way</small></div>
+        <div class="gets o6" style="grid-area:4/3">Recommendation<small>Set by the rules. The AI adds a note</small></div>
         <div class="gets lost o9b" style="grid-area:4/6">Explanation
           <div class="prose" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
-          <div class="gone">Not written. The recommendation stays the same.</div>
+          <div class="gone">Not written. What the rules said still arrives.</div>
         </div>
       </div>
-      <figcaption id="c6">Fig. 6. One arrow crosses the red line to the AI. None comes back.</figcaption>
+      <figcaption id="c6">Fig. 6. The usual path. Two links back from the AI are not drawn. Its note goes into the recommendation, and it can rebuild results that do not fit the format.</figcaption>
     </figure>
     </div>
   </div></article>
@@ -662,10 +662,10 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
           <dt>What</dt><dd>A research study, with four co-authors, of the function calls that Python code tools miss.</dd>
           <dt>Why</dt><dd>These tools map which function calls which, but they are mostly tested on tiny examples. That says little about real projects.</dd>
           <dt>How</dt><dd>We ran two of them on real open-source projects. Then we compared their maps with the calls that happened when each project’s own tests ran.</dd>
-          <dt>Result</dt><dd>Most missed calls went to functions the code never names, like the one that runs when you write a plus sign. Reflection, where code looks up a function while it runs, usually gets the blame but caused very few. The paper is written, not yet published.</dd>
+          <dt>Result</dt><dd>Most missed calls went to functions the code never names, like the one that runs when you write a plus sign. Reflection, where code looks up a function while it runs, usually gets the blame but caused very few. I built a prototype that finds many of the missed calls. Recall is the share of real calls a tool finds. On 26 projects kept aside for testing, median recall rose from 0.69 to 0.86 at similar precision. The paper is accepted at ICAIN 2026 (BITS Pilani Dubai), not yet published.</dd>
           <dt>Tools</dt><dd>Python, PyCG, Pyright</dd>
         </dl>
-        <div class="links"><a href="https://github.com/sankalp-happy/python-callgraph-gaps" target="_blank" rel="noopener noreferrer">Paper, code and data<span class="vh">, opens in a new tab</span></a></div>
+        <div class="links"><a href="https://unused-checker.appwrite.network" target="_blank" rel="noopener noreferrer">Live demo<span class="vh">, opens in a new tab</span></a><a href="https://github.com/sankalp-happy/python-callgraph-gaps/tree/appwrite-deploy" target="_blank" rel="noopener noreferrer">Paper, code and data<span class="vh">, opens in a new tab</span></a></div>
       </div>
       <figure class="fig" id="fig-7" aria-labelledby="c7">
       <div class="seg" role="radiogroup" aria-label="Which calls to show">
@@ -694,6 +694,8 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
         <p>Runs security scans and shows how each one is going. It scores every problem it finds by how serious it is.</p><p class="with">FastAPI, Redis, AWS</p></li>
       <li><h3>Hybrid semantic search</h3>
         <p>Searches a set of PDFs in two ways at once. One looks for meaning. The other looks for exact names and product codes.</p><p class="with">FAISS, TF-IDF</p></li>
+      <li><h3><a href="https://github.com/sankalp-happy/gpt_from_scratch" target="_blank" rel="noopener noreferrer">GPT from scratch<span class="vh">, repository, opens in a new tab</span></a></h3>
+        <p>A small transformer, the kind of model behind ChatGPT, that writes text one character at a time. I built it by following Karpathy’s nanoGPT and trained it on Shakespeare.</p><p class="with">PyTorch</p></li>
       <li><h3>Dropout, from scratch</h3>
         <p>Dropout helps a neural network avoid memorising its training data. I wrote the network by hand to recreate a figure from the research paper.</p><p class="with">NumPy only</p></li>
     </ul>
@@ -731,9 +733,9 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <h2 class="big" id="h-limits">Limits</h2>
     <div class="txt">
       <p>Most projects on this page were built for hackathons or college. The two jobs are different, and so is SwitchBoard, which has handled real traffic.</p>
-      <p><strong>PharmaGuard has not been clinically tested. Do not use it for medical decisions.</strong> It shows that the AI can be kept away from the decision<span class="demo">, as in <a href="#fig-6">Fig. 6</a></span>. It does not prove that the advice is safe.</p>
+      <p><strong>PharmaGuard has not been clinically tested. Do not use it for medical decisions.</strong> Fixed rules set the risk and the main recommendation<span class="demo">, as in <a href="#fig-6">Fig. 6</a></span>, but the AI is not fully kept out. Its note goes into the recommendation, and it can rebuild results that do not fit the format, including the risk. When the rules have no recommendation, the site can show the AI’s text instead. Nothing here proves that the advice is safe.</p>
       <p>I am an intern at Kapture. I work on parts of a system that other people built, and the mood model is not finished. The railway crawler ran once a week on one small server. I no longer have access to it, so I wrote about it from memory.</p>
-      <p>I have not trained a large model. The Python study is written and its data is public, but it has not been published. Most of what I have built is the code around an AI model. That code loads the data, finds the right information, sends each request to the right place and tests the answers.</p>
+      <p>I have not trained a large model. The Python study is accepted at ICAIN 2026 and its data is public, but the paper is not yet published. Most of what I have built is the code around an AI model. That code loads the data, finds the right information, sends each request to the right place and tests the answers.</p>
     </div>
   </div>
 </section>
