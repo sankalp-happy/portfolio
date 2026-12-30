@@ -476,7 +476,7 @@ figcaption{color:var(--ink-3);font-size:.9375rem;line-height:1.45;max-width:68ch
     <ol class="path" id="path">
       <li><h4>Dial</h4><p>Built an API that changes the call retry rules while the system is running, instead of editing a file and rebuilding the app.</p></li>
       <li><h4>Talk</h4><p>Rewrote parts of the agent’s instructions in Hindi and English, including how it repeats back what the customer agreed to.</p></li>
-      <li><h4>Think</h4><p>Helped the same machine handle more requests by tuning vLLM, the software that runs the 31B AI model. Put the instructions that every request repeats first, so the model reads them once. Set up llm-d, which spreads one AI model’s work across several machines on Kubernetes. Tested GPTQ and AWQ, two ways to shrink the model, on H200 GPUs. Worked on a state machine, a fixed set of steps that runs calls and chats turn by turn. It uses an AI only to understand the user or to write a free-text reply.</p></li>
+      <li><h4>Think</h4><p>Tuned vLLM, the software that runs the AI model, so one machine handles more requests. Set up llm-d to share the model’s work across several machines on Kubernetes. Worked on the state machine that runs each conversation turn by turn. It uses AI only to understand the user or write a free-text reply.</p></li>
       <li><h4>Result</h4><p>Reviewed the code that reads each call’s transcript and records how it ended, and reported on the results.</p></li>
       <li><h4>Mood</h4><p>Taking over the service that scores how the customer felt, to replace an outside AI model with a small one trained in house. In progress.</p></li>
     </ol>
